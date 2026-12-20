@@ -1,0 +1,2903 @@
+html
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SpeakLab — Portal Pembelajaran, Studio Latihan & Ujian Public Speaking Mahasiswa</title>
+  <style>
+    :root {
+      --navy: #0F172A;
+      --navy-light: #1E293B;
+      --indigo: #1E3A8A;
+      --indigo-mid: #2563EB;
+      --indigo-soft: #EFF6FF;
+      --amber: #D97706;
+      --amber-soft: #FFFBEB;
+      --emerald: #059669;
+      --emerald-soft: #ECFDF5;
+      --rose: #E11D48;
+      --rose-soft: #FFF1F2;
+      --purple: #7C3AED;
+      --purple-soft: #F5F3FF;
+      --bg: #F8FAFC;
+      --card: #FFFFFF;
+      --text: #0F172A;
+      --text-muted: #475569;
+      --border: #E2E8F0;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 12px 28px rgba(15, 23, 42, 0.14);
+      --radius: 14px;
+      --radius-sm: 9px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 110px;
+    }
+
+    /* Header */
+    .top-header {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--indigo) 100%);
+      color: #FFFFFF;
+      padding: 16px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: var(--shadow-md);
+    }
+
+    .header-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      font-size: 1.2rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .brand-badge {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      background: var(--amber);
+      color: #FFFFFF;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    .brand p {
+      font-size: 0.78rem;
+      color: #CBD5E1;
+      margin-top: 2px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 9px 15px;
+      border-radius: var(--radius-sm);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.18s ease;
+      text-decoration: none;
+      font-family: inherit;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-download {
+      background: #FFFFFF;
+      color: var(--navy);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-download:hover {
+      background: #F1F5F9;
+    }
+
+    .btn-primary {
+      background: var(--indigo);
+      color: #FFFFFF;
+    }
+
+    .btn-primary:hover {
+      background: #172554;
+    }
+
+    .btn-amber {
+      background: var(--amber);
+      color: #FFFFFF;
+    }
+
+    .btn-amber:hover {
+      background: #B45309;
+    }
+
+    .btn-emerald {
+      background: var(--emerald);
+      color: #FFFFFF;
+    }
+
+    .btn-emerald:hover {
+      background: #047857;
+    }
+
+    .btn-outline {
+      background: #FFFFFF;
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-outline:hover {
+      background: #F1F5F9;
+      border-color: #CBD5E1;
+    }
+
+    .btn-sm {
+      padding: 6px 11px;
+      font-size: 0.78rem;
+    }
+
+    /* Container */
+    .container {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 18px 20px;
+    }
+
+    /* 7-Step Journey Tracker */
+    .journey-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .journey-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .journey-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .progress-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 210px;
+    }
+
+    .progress-bar-bg {
+      flex: 1;
+      height: 9px;
+      background: #E2E8F0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--indigo-mid), var(--emerald));
+      width: 0%;
+      transition: width 0.35s ease;
+    }
+
+    .progress-pct {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--indigo);
+      min-width: 42px;
+      text-align: right;
+    }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 8px;
+    }
+
+    @media (max-width: 1024px) {
+      .steps-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .steps-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .step-pill {
+      text-align: left;
+      padding: 9px 10px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: #F8FAFC;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .step-pill:hover {
+      border-color: #93C5FD;
+      background: #EFF6FF;
+    }
+
+    .step-pill.active {
+      border-color: var(--indigo);
+      background: var(--indigo-soft);
+      box-shadow: 0 0 0 2px rgba(30, 58, 138, 0.12);
+    }
+
+    .step-pill.completed {
+      border-color: #A7F3D0;
+      background: var(--emerald-soft);
+    }
+
+    .step-pill.completed.active {
+      border-color: var(--emerald);
+      box-shadow: 0 0 0 2px rgba(5, 150, 105, 0.16);
+    }
+
+    .step-num-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .step-pill.active .step-num-row {
+      color: var(--indigo);
+    }
+
+    .step-pill.completed .step-num-row {
+      color: var(--emerald);
+    }
+
+    .step-label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.3;
+    }
+
+    /* Main 4 Tabs Navigation */
+    .main-tabs {
+      display: flex;
+      gap: 8px;
+      background: #E2E8F0;
+      padding: 6px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      overflow-x: auto;
+    }
+
+    .main-tab-btn {
+      flex: 1;
+      min-width: 170px;
+      padding: 11px 14px;
+      border: none;
+      border-radius: 9px;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.18s ease;
+      white-space: nowrap;
+      font-family: inherit;
+    }
+
+    .main-tab-btn:hover {
+      color: var(--navy);
+      background: rgba(255, 255, 255, 0.5);
+    }
+
+    .main-tab-btn.active {
+      background: #FFFFFF;
+      color: var(--indigo);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+      animation: fadeIn 0.2s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Cards & Typography */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 18px;
+    }
+
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .card-title {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .card-subtitle {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    .pill-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--indigo-soft);
+      color: var(--indigo);
+      border: 1px solid #BFDBFE;
+    }
+
+    .pill-amber {
+      background: var(--amber-soft);
+      color: #B45309;
+      border-color: #FDE68A;
+    }
+
+    .pill-emerald {
+      background: var(--emerald-soft);
+      color: #047857;
+      border-color: #A7F3D0;
+    }
+
+    /* Sub-tabs (Fondasi & Praktik) */
+    .sub-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .sub-tab-btn {
+      padding: 9px 14px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: #FFFFFF;
+      color: var(--text-muted);
+      font-size: 0.83rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      font-family: inherit;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .sub-tab-btn:hover {
+      border-color: #93C5FD;
+      color: var(--navy);
+    }
+
+    .sub-tab-btn.active {
+      background: var(--navy);
+      color: #FFFFFF;
+      border-color: var(--navy);
+    }
+
+    .sub-panel {
+      display: none;
+    }
+
+    .sub-panel.active {
+      display: block;
+    }
+
+    /* Grids */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+
+    @media (max-width: 900px) {
+      .grid-3, .grid-4 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 680px) {
+      .grid-2, .grid-3, .grid-4 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .info-box {
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 15px;
+    }
+
+    .info-box h4 {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .info-box p, .info-box li {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .clean-list {
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    /* Stage Cues & Vocal Simulator */
+    .cue-tag {
+      display: inline-block;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 6px;
+      margin: 0 2px;
+      vertical-align: middle;
+    }
+
+    .cue-jeda { background: #FEF3C7; color: #92400E; border: 1px solid #FCD34D; }
+    .cue-tegas { background: #FFE4E6; color: #9F1239; border: 1px solid #FDA4AF; }
+    .cue-lambat { background: #E0F2FE; color: #075985; border: 1px solid #7DD3FC; }
+    .cue-panjang { background: #F3E8FF; color: #6B21A8; border: 1px solid #D8B4FE; }
+    .cue-bridging { background: #D1FAE5; color: #065F46; border: 1px solid #6EE7B7; }
+    .cue-slide { background: #DBEAFE; color: #1E40AF; border: 1px solid #93C5FD; }
+    .cue-gestur { background: #F1F5F9; color: #334155; border: 1px solid #CBD5E1; }
+
+    .sim-box {
+      background: #0F172A;
+      color: #F8FAFC;
+      border-radius: 12px;
+      padding: 18px;
+      font-size: 0.98rem;
+      line-height: 1.85;
+      margin-top: 12px;
+    }
+
+    .sim-sentence {
+      padding: 3px 6px;
+      border-radius: 6px;
+      transition: background 0.25s ease;
+    }
+
+    .sim-sentence.reading {
+      background: rgba(217, 119, 6, 0.35);
+      box-shadow: 0 0 0 1px rgba(251, 191, 36, 0.5);
+    }
+
+    /* Script Card */
+    .script-card {
+      background: #F8FAFC;
+      border: 1.5px solid #CBD5E1;
+      border-radius: 12px;
+      padding: 16px;
+      margin-top: 14px;
+    }
+
+    .script-card-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .script-body {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      font-size: 0.9rem;
+      line-height: 1.8;
+      color: var(--navy);
+      white-space: pre-line;
+    }
+
+    /* Comparison Table */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      margin: 12px 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+      background: #FFFFFF;
+    }
+
+    th, td {
+      padding: 11px 13px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      background: #F1F5F9;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    /* Studio Tools */
+    .teleprompter-screen {
+      background: #0F172A;
+      color: #F8FAFC;
+      border-radius: 12px;
+      height: 320px;
+      overflow-y: auto;
+      padding: 28px 24px;
+      position: relative;
+      border: 2px solid #1E293B;
+      line-height: 1.85;
+      white-space: pre-line;
+    }
+
+    .teleprompter-guide {
+      background: rgba(217, 119, 6, 0.16);
+      border-left: 4px solid var(--amber);
+      padding: 8px 12px;
+      font-size: 0.78rem;
+      color: #FDE68A;
+      margin-bottom: 14px;
+      border-radius: 0 8px 8px 0;
+    }
+
+    .control-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      background: #F1F5F9;
+      padding: 12px 14px;
+      border-radius: 11px;
+      margin: 12px 0;
+    }
+
+    .control-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    select, input[type="text"], textarea {
+      font-family: inherit;
+      font-size: 0.86rem;
+      padding: 8px 11px;
+      border-radius: 8px;
+      border: 1.5px solid #CBD5E1;
+      background: #FFFFFF;
+      color: var(--navy);
+      width: 100%;
+    }
+
+    select:focus, input[type="text"]:focus, textarea:focus {
+      outline: none;
+      border-color: var(--indigo);
+      box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.12);
+    }
+
+    /* 2-Phase Timer */
+    .timer-display {
+      background: linear-gradient(135deg, var(--navy), #1E293B);
+      color: #FFFFFF;
+      border-radius: 12px;
+      padding: 18px;
+      text-align: center;
+      margin-top: 12px;
+      transition: background 0.25s ease;
+    }
+
+    .timer-display.phase-prep {
+      background: linear-gradient(135deg, #1E3A8A, #1D4ED8);
+    }
+
+    .timer-display.phase-speak {
+      background: linear-gradient(135deg, #065F46, #059669);
+    }
+
+    .timer-display.phase-warn {
+      background: linear-gradient(135deg, #9F1239, #E11D48);
+      animation: pulseWarn 1s infinite;
+    }
+
+    @keyframes pulseWarn {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.88; }
+    }
+
+    .timer-digits {
+      font-size: 2.6rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.04em;
+      margin: 4px 0;
+    }
+
+    /* Checklist */
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: #FFFFFF;
+      cursor: pointer;
+      font-size: 0.84rem;
+      transition: background 0.15s ease;
+    }
+
+    .check-item:hover {
+      background: #F8FAFC;
+    }
+
+    .check-item input[type="checkbox"] {
+      width: 17px;
+      height: 17px;
+      margin-top: 2px;
+      accent-color: var(--emerald);
+      cursor: pointer;
+    }
+
+    /* Exam & Rubric */
+    .role-switch {
+      display: inline-flex;
+      background: #E2E8F0;
+      padding: 5px;
+      border-radius: 10px;
+      margin-bottom: 16px;
+    }
+
+    .role-btn {
+      padding: 8px 16px;
+      border: none;
+      border-radius: 7px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+    }
+
+    .role-btn.active {
+      background: #FFFFFF;
+      color: var(--indigo);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .rubric-row {
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 14px;
+      margin-bottom: 12px;
+      background: #F8FAFC;
+    }
+
+    .rubric-scores {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    @media (max-width: 720px) {
+      .rubric-scores {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .score-btn {
+      text-align: left;
+      padding: 9px 10px;
+      border-radius: 8px;
+      border: 1.5px solid #CBD5E1;
+      background: #FFFFFF;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      font-family: inherit;
+    }
+
+    .score-btn:hover {
+      border-color: var(--indigo-mid);
+    }
+
+    .score-btn.selected {
+      border-color: var(--indigo);
+      background: var(--indigo-soft);
+      box-shadow: 0 0 0 2px rgba(30, 58, 138, 0.14);
+    }
+
+    .score-btn strong {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--navy);
+    }
+
+    .score-btn span {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+      line-height: 1.3;
+    }
+
+    .grade-summary-box {
+      background: linear-gradient(135deg, var(--navy), var(--indigo));
+      color: #FFFFFF;
+      border-radius: 12px;
+      padding: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin: 16px 0;
+    }
+
+    .grade-metrics {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .metric-item small {
+      display: block;
+      font-size: 0.72rem;
+      color: #CBD5E1;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .metric-item strong {
+      font-size: 1.65rem;
+      font-weight: 800;
+    }
+
+    /* Floating Assistant Coach */
+    .assistant-dock {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      width: 390px;
+      max-width: calc(100vw - 36px);
+      background: #FFFFFF;
+      border: 2px solid var(--indigo);
+      border-radius: 16px;
+      box-shadow: var(--shadow-lg);
+      z-index: 50;
+      overflow: hidden;
+      transition: all 0.22s ease;
+    }
+
+    .assistant-head {
+      background: linear-gradient(135deg, var(--navy), var(--indigo));
+      color: #FFFFFF;
+      padding: 11px 15px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+    }
+
+    .assistant-head-title {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 0.86rem;
+      font-weight: 800;
+    }
+
+    .assistant-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #34D399;
+      box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.28);
+    }
+
+    .assistant-body {
+      padding: 14px 15px;
+    }
+
+    .assistant-dock.collapsed .assistant-body {
+      display: none;
+    }
+
+    .assistant-step-badge {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--amber);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 4px;
+    }
+
+    .assistant-msg {
+      font-size: 0.83rem;
+      color: var(--navy);
+      line-height: 1.5;
+      margin-bottom: 11px;
+    }
+
+    .assistant-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: 82px;
+      right: 20px;
+      background: var(--navy);
+      color: #FFFFFF;
+      padding: 11px 16px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-lg);
+      z-index: 60;
+      opacity: 0;
+      transform: translateY(-10px);
+      pointer-events: none;
+      transition: all 0.22s ease;
+      border-left: 4px solid var(--emerald);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast">Notifikasi</div>
+
+  <!-- Top Header -->
+  <header class="top-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
+            <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+            <line x1="12" y1="19" x2="12" y2="22"/>
+          </svg>
+        </div>
+        <div>
+          <h1>SpeakLab <span class="brand-badge">Edisi Final Terpadu</span></h1>
+          <p>Portal Pembelajaran, Studio Latihan &amp; Ujian Public Speaking Mahasiswa</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button class="btn btn-outline btn-sm" style="background:rgba(255,255,255,0.12);color:#fff;border-color:rgba(255,255,255,0.28);" onclick="resetAllProgress()" title="Atur ulang progres 7 langkah">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+          Reset Progres
+        </button>
+        <button class="btn btn-download" onclick="downloadStandaloneHTML()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+          Unduh File HTML
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- 7-Step Journey Tracker -->
+    <section class="journey-card" aria-label="Peta Alur Belajar 7 Langkah">
+      <div class="journey-header">
+        <div class="journey-title">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1E3A8A" stroke-width="2.3"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          <span>Peta Alur Belajar Terstruktur (7 Tahap Menuju Ujian)</span>
+        </div>
+        <div class="progress-wrap">
+          <div class="progress-bar-bg">
+            <div id="journeyProgressBar" class="progress-bar-fill"></div>
+          </div>
+          <span id="journeyProgressText" class="progress-pct">0%</span>
+        </div>
+      </div>
+
+      <div class="steps-grid" id="stepsGrid">
+        <!-- Rendered by JS -->
+      </div>
+    </section>
+
+    <!-- Primary 4 Navigation Tabs -->
+    <nav class="main-tabs" role="tablist">
+      <button class="main-tab-btn active" data-tab="tab-fondasi" onclick="switchMainTab('tab-fondasi')">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+        1. Modul Fondasi (3 Bahasan)
+      </button>
+      <button class="main-tab-btn" data-tab="tab-praktik" onclick="switchMainTab('tab-praktik')">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+        2. Sesi Praktik (Urutan Prioritas)
+      </button>
+      <button class="main-tab-btn" data-tab="tab-studio" onclick="switchMainTab('tab-studio')">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+        3. Studio Latihan Mandiri
+      </button>
+      <button class="main-tab-btn" data-tab="tab-ujian" onclick="switchMainTab('tab-ujian')">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        4. Ujian &amp; Rubrik Penilaian
+      </button>
+    </nav>
+
+    <!-- ========================================================= -->
+    <!-- TAB 1: MODUL FONDASI (3 BAHASAN UTAMA)                    -->
+    <!-- ========================================================= -->
+    <section id="tab-fondasi" class="tab-panel active">
+      <div class="sub-tabs">
+        <button class="sub-tab-btn active" data-sub="fondasi-1" onclick="switchSubTab('tab-fondasi', 'fondasi-1', 1)">
+          Bahasan 1: Konsep, Fungsi &amp; Macam
+        </button>
+        <button class="sub-tab-btn" data-sub="fondasi-2" onclick="switchSubTab('tab-fondasi', 'fondasi-2', 2)">
+          Bahasan 2: Teknik Dasar, Bridging &amp; Space
+        </button>
+        <button class="sub-tab-btn" data-sub="fondasi-3" onclick="switchSubTab('tab-fondasi', 'fondasi-3', 3)">
+          Bahasan 3: Olah Vokal (Tempo, Jeda, Nada, Panjang-Pendek)
+        </button>
+      </div>
+
+      <!-- Bahasan 1 -->
+      <div id="fondasi-1" class="sub-panel active">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <span class="pill-tag">Langkah 1 • Pondasi Konseptual</span>
+              <h2 class="card-title" style="margin-top:6px;">Apa Itu Public Speaking, Fungsi &amp; Macam-Macamnya</h2>
+              <p class="card-subtitle">Memahami hakikat komunikasi publik yang terstruktur agar setiap penampilan memiliki arah dan dampak jelas.</p>
+            </div>
+            <button class="btn btn-emerald btn-sm" onclick="completeStepAndNext(1)">Selesai &amp; Lanjut Bahasan 2 →</button>
+          </div>
+
+          <div class="info-box" style="margin-bottom:16px; border-left:4px solid var(--indigo);">
+            <h4>Definisi Operasional Public Speaking</h4>
+            <p><strong>Public speaking</strong> adalah proses komunikasi lisan yang terencana, terstruktur, dan bertujuan dari seorang pembicara kepada sekelompok audiens untuk menyampaikan informasi, memengaruhi cara pandang, membangun emosi, atau menggerakkan tindakan nyata. Berbeda dengan obrolan santai sehari-hari, public speaking menuntut kesadaran penuh terhadap <em>struktur pesan, olah vokal, tata ruang, dan psikologi audiens</em>.</p>
+          </div>
+
+          <h3 style="font-size:0.95rem; font-weight:800; margin-bottom:10px; color:var(--navy);">Empat Fungsi Utama Public Speaking dalam Kehidupan Mahasiswa</h3>
+          <div class="grid-4" style="margin-bottom:18px;">
+            <div class="info-box">
+              <h4>1. Fungsi Informatif</h4>
+              <p>Menyampaikan pengetahuan, data riset, atau prosedur secara jernih dan sistematis.</p>
+              <p style="margin-top:6px; font-size:0.78rem; color:var(--indigo);"><strong>Contoh Kampus:</strong> Presentasi hasil praktikum, seminar proposal, pemaparan laporan KKN.</p>
+            </div>
+            <div class="info-box">
+              <h4>2. Fungsi Persuasif</h4>
+              <p>Meyakinkan audiens untuk menerima gagasan, mengubah sikap, atau mengambil keputusan.</p>
+              <p style="margin-top:6px; font-size:0.78rem; color:var(--indigo);"><strong>Contoh Kampus:</strong> Pitching PKM/kompetisi bisnis, debat mahasiswa, orasi pemilihan ketua BEM.</p>
+            </div>
+            <div class="info-box">
+              <h4>3. Fungsi Rekreatif</h4>
+              <p>Mencairkan suasana, membangun keakraban, dan menghadirkan hiburan yang cerdas serta beretika.</p>
+              <p style="margin-top:6px; font-size:0.78rem; color:var(--indigo);"><strong>Contoh Kampus:</strong> MC malam keakraban, ice-breaking seminar, sambutan acara seni kampus.</p>
+            </div>
+            <div class="info-box">
+              <h4>4. Fungsi Inspiratif</h4>
+              <p>Menggugah kesadaran moral, menumbuhkan motivasi, dan menguatkan nilai spiritual.</p>
+              <p style="margin-top:6px; font-size:0.78rem; color:var(--indigo);"><strong>Contoh Kampus:</strong> Kultum masjid kampus, pidato wisuda, motivasi mahasiswa baru (PKKMB).</p>
+            </div>
+          </div>
+
+          <h3 style="font-size:0.95rem; font-weight:800; margin-bottom:10px; color:var(--navy);">Macam-Macam Public Speaking Berdasarkan Konteks &amp; Metode</h3>
+          <div class="grid-2">
+            <div class="info-box">
+              <h4>Berdasarkan Konteks Acara</h4>
+              <ul class="clean-list">
+                <li><strong>Seremonial &amp; Keprotokolan:</strong> MC acara resmi kampus, moderator seminar nasional, pembawa acara wisuda.</li>
+                <li><strong>Akademik &amp; Profesional:</strong> Presentasi kuliah, sidang skripsi/tesis, konferensi ilmiah, wawancara kerja.</li>
+                <li><strong>Retorika Massa &amp; Mimbar:</strong> Pidato kebangsaan, orasi sosial, dan dakwah/ceramah keagamaan.</li>
+              </ul>
+            </div>
+            <div class="info-box">
+              <h4>Berdasarkan Metode Penyampaian</h4>
+              <ul class="clean-list">
+                <li><strong>Tekstual (Manuskrip):</strong> Membaca naskah lengkap dengan teknik kontak mata bergantian (<em>eye-scanning</em>).</li>
+                <li><strong>Kontekstual (Ekstemporan):</strong> Menggunakan kartu poin (<em>cue cards</em>) dan beradaptasi dengan situasi audiens.</li>
+                <li><strong>Impromptu (Spontan):</strong> Berbicara tanpa persiapan naskah memakai kerangka berpikir cepat (seperti rumus PREP).</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bahasan 2 -->
+      <div id="fondasi-2" class="sub-panel">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <span class="pill-tag">Langkah 2 • Kendali Panggung &amp; Alur</span>
+              <h2 class="card-title" style="margin-top:6px;">Teknik Dasar Public Speaking, Bridging &amp; Penguasaan Space</h2>
+              <p class="card-subtitle">Menjaga perhatian audiens melalui bahasa tubuh terbuka, jembatan transisi mulus, dan tata ruang fisik maupun hening.</p>
+            </div>
+            <button class="btn btn-emerald btn-sm" onclick="completeStepAndNext(2)">Selesai &amp; Lanjut Bahasan 3 →</button>
+          </div>
+
+          <div class="grid-3" style="margin-bottom:18px;">
+            <div class="info-box">
+              <h4>Teknik Dasar Panggung</h4>
+              <ul class="clean-list">
+                <li><strong>Kontak Mata Z-Pattern:</strong> Sapukan pandangan secara merata ke sisi kiri, tengah, dan kanan ruangan (3–4 detik per titik).</li>
+                <li><strong>Postur Terbuka:</strong> Bahu rileks, kaki selebar bahu, hindari menyilangkan tangan atau memasukkan tangan ke saku.</li>
+                <li><strong>Gestur Area "Power Box":</strong> Gerakkan tangan secara alami di area antara pusar hingga dada untuk mempertegas makna kata.</li>
+              </ul>
+            </div>
+
+            <div class="info-box" style="border-top: 3px solid var(--emerald);">
+              <h4>Teknik Bridging (Jembatan Transisi)</h4>
+              <p style="margin-bottom:6px;"><strong>Bridging</strong> adalah kalimat penghubung strategis agar perpindahan ide, pembicara, atau sesi tidak terasa melompat atau terputus.</p>
+              <ul class="clean-list">
+                <li><strong>Rumus 3 Langkah:</strong> <em>Rangkum poin sebelumnya → Kaitkan relevansi → Buka topik baru.</em></li>
+                <li>Digunakan saat: (1) Pembuka ke Isi, (2) Antarpoin utama, (3) Pengantar slide/pemateri, dan (4) Menjawab pertanyaan sulit saat Q&amp;A.</li>
+              </ul>
+            </div>
+
+            <div class="info-box" style="border-top: 3px solid var(--amber);">
+              <h4>Penguasaan Space (Ruang Fisik &amp; Hening)</h4>
+              <ul class="clean-list">
+                <li><strong>Physical Space (Zonasi Panggung):</strong> Bagi panggung menjadi 3 zona (Zona Pembuka di tengah, Zona Elaborasi poin 1-2 di kiri/kanan, Zona Kesimpulan kembali ke tengah).</li>
+                <li><strong>Acoustic / Silent Space:</strong> Ciptakan ruang hening 1,5–2 detik sebelum dan sesudah kalimat kunci agar gagasan "mengendap" di pikiran audiens.</li>
+              </ul>
+            </div>
+          </div>
+
+          <h3 style="font-size:0.95rem; font-weight:800; margin-bottom:10px; color:var(--navy);">Bank Kalimat Bridging Siap Pakai</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width:24%;">Situasi Transisi</th>
+                  <th style="width:38%;">Contoh Kalimat Bridging</th>
+                  <th style="width:38%;">Gestur &amp; Space Penyerta</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Pembuka → Poin 1</strong></td>
+                  <td><em>"Setelah melihat betapa mendesaknya data tersebut, pertanyaan berikutnya adalah: dari mana kita harus memulai? Mari kita bedah pilar pertama..."</em></td>
+                  <td>Melangkah 2 langkah dari tengah ke sisi kiri panggung, lalu berhenti mantap (<em>plant feet</em>).</td>
+                </tr>
+                <tr>
+                  <td><strong>Antarpoin / Antar-Slide</strong></td>
+                  <td><em>"Itu tadi dari sisi penyebab masalah. Sekarang, mari kita lihat bagaimana solusi konkret ini bekerja di lapangan pada slide berikut..."</em></td>
+                  <td>Beri jeda 1,5 detik, arahkan telapak tangan terbuka ke layar, lalu tatap kembali audiens.</td>
+                </tr>
+                <tr>
+                  <td><strong>MC / Moderator → Pemateri</strong></td>
+                  <td><em>"Pemaparan yang membuka cakrawala kita bersama. Melanjutkan benang merah tersebut, narasumber kedua akan mengupasnya dari sudut pandang praktis..."</em></td>
+                  <td>Pandangan bergantian antara pemateri pertama, audiens, dan pemateri berikutnya dengan senyum hangat.</td>
+                </tr>
+                <tr>
+                  <td><strong>Menjawab Pertanyaan Sulit (Q&amp;A)</strong></td>
+                  <td><em>"Terima kasih atas sorotan kritisnya. Aspek teknis memang penting, dan hal itu berkaitan erat dengan prinsip utama yang sedang kita bangun, yaitu..."</em></td>
+                  <td>Anggukkan kepala tanda menyimak, tarik napas tenang 1 detik, jawab dengan nada rendah stabil.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bahasan 3 -->
+      <div id="fondasi-3" class="sub-panel">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <span class="pill-tag">Langkah 3 • Instrumen Suara Pembicara</span>
+              <h2 class="card-title" style="margin-top:6px;">Olah Vokal: Tempo, Jeda, Nada Bicara &amp; Panjang-Pendek Suara</h2>
+              <p class="card-subtitle">Mengubah suara yang datar dan terburu-buru menjadi instrumen komunikasi yang berwibawa, jernih, dan hidup.</p>
+            </div>
+            <button class="btn btn-emerald btn-sm" onclick="completeStepAndNext(3)">Selesai Fondasi &amp; Masuk Sesi Praktik →</button>
+          </div>
+
+          <div class="grid-4" style="margin-bottom:18px;">
+            <div class="info-box">
+              <h4>1. Tempo &amp; Mengatur Tempo</h4>
+              <p>Kecepatan bicara ideal adalah <strong>120–150 kata/menit (WPM)</strong>. Jangan konstan:</p>
+              <ul class="clean-list" style="margin-top:6px;">
+                <li><strong>Percepat sedikit:</strong> Saat bercerita atau membangun antusiasme.</li>
+                <li><strong>Perlambat drastis:</strong> Saat menyebut definisi, angka penting, dan kesimpulan.</li>
+              </ul>
+            </div>
+
+            <div class="info-box">
+              <h4>2. Jeda (Pausing)</h4>
+              <p>Jeda adalah tanda baca lisan dan pengganti <em>filler words</em> ("eee", "anu"):</p>
+              <ul class="clean-list" style="margin-top:6px;">
+                <li><strong>Jeda Mikro (0,5–1 dtk):</strong> Pengganti tanda koma.</li>
+                <li><strong>Jeda Transisi (1,5–2 dtk):</strong> Antarparagraf/slide.</li>
+                <li><strong>Jeda Dramatis (2–3 dtk):</strong> Sebelum &amp; sesudah kalimat menggugah.</li>
+              </ul>
+            </div>
+
+            <div class="info-box">
+              <h4>3. Nada Bicara (Pitch &amp; Intonasi)</h4>
+              <p>Variasi tinggi-rendah nada mencegah audiens mengantuk:</p>
+              <ul class="clean-list" style="margin-top:6px;">
+                <li><strong>Infleksi Naik:</strong> Menandakan pertanyaan atau antusiasme.</li>
+                <li><strong>Infleksi Turun Tegas:</strong> Menandakan kepastian argumen dan akhir kalimat.</li>
+              </ul>
+            </div>
+
+            <div class="info-box">
+              <h4>4. Panjang-Pendek Suara</h4>
+              <p>Kontrol durasi suku kata untuk memberi penekanan makna:</p>
+              <ul class="clean-list" style="margin-top:6px;">
+                <li><strong>Vokal Panjang (Elongasi):</strong> Memanjangkan kata kunci bernilai emosional (mis. <em>"ber-dam-pak lu-as"</em>).</li>
+                <li><strong>Suara Pendek (Staccato):</strong> Tegas, ringkas, dan berenergi saat memberi instruksi.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Interactive Vocal & Bridging Simulator -->
+          <div class="script-card" style="background:#EFF6FF; border-color:#93C5FD;">
+            <div class="script-card-head">
+              <div>
+                <h3 style="font-size:0.96rem; font-weight:800; color:var(--navy);">Simulator Interaktif: Penanda Vokal &amp; Bridging</h3>
+                <p style="font-size:0.8rem; color:var(--text-muted);">Bandingkan pembacaan polos tanpa teknik dengan teks yang dilengkapi penanda tempo, jeda, nada, dan bridging.</p>
+              </div>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button id="btnSimToggle" class="btn btn-primary btn-sm" onclick="toggleVocalSimulatorMode()">Mode: Berteknik Vokal (Aktif)</button>
+                <button id="btnSimPlay" class="btn btn-amber btn-sm" onclick="runVocalPaceDemo()">▶ Simulasikan Tempo Baca</button>
+              </div>
+            </div>
+
+            <div id="vocalSimulatorOutput" class="sim-box">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 2: SESI PRAKTIK (URUTAN PRIORITAS MAHASISWA)          -->
+    <!-- ========================================================= -->
+    <section id="tab-praktik" class="tab-panel">
+      <div class="sub-tabs">
+        <button class="sub-tab-btn active" data-sub="praktik-mc" onclick="switchSubTab('tab-praktik', 'praktik-mc', 4)">
+          Prioritas 1: MC &amp; Moderator
+        </button>
+        <button class="sub-tab-btn" data-sub="praktik-presentasi" onclick="switchSubTab('tab-praktik', 'praktik-presentasi', 5)">
+          Prioritas 2: Teknik Presentasi &amp; PPT
+        </button>
+        <button class="sub-tab-btn" data-sub="praktik-pidato" onclick="switchSubTab('tab-praktik', 'praktik-pidato', 6)">
+          Prioritas 3: Pidato (3 Metode)
+        </button>
+        <button class="sub-tab-btn" data-sub="praktik-dakwah" onclick="switchSubTab('tab-praktik', 'praktik-dakwah', 6)">
+          Prioritas 4: Dakwah &amp; Ceramah
+        </button>
+      </div>
+
+      <!-- PRIORITAS 1: MC & MODERATOR -->
+      <div id="praktik-mc" class="sub-panel active">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <span class="pill-tag pill-amber">Prioritas 1 Mahasiswa • Paling Aplikatif di Kampus</span>
+              <h2 class="card-title" style="margin-top:6px;">Menjadi Master of Ceremony (MC) &amp; Moderator Profesional</h2>
+              <p class="card-subtitle">Menguasai kendali acara seminar, webinar, lomba, dan diskusi panel dengan keprotokolan yang rapi serta bridging yang hidup.</p>
+            </div>
+            <button class="btn btn-emerald btn-sm" onclick="completeStepAndNext(4)">Selesai MC &amp; Lanjut Presentasi →</button>
+          </div>
+
+          <div class="grid-2" style="margin-bottom:16px;">
+            <div class="info-box">
+              <h4>Perbedaan Peran MC vs Moderator</h4>
+              <ul class="clean-list">
+                <li><strong>MC (Master of Ceremony):</strong> Pemilik panggung keseluruhan acara (pembukaan, penghormatan tamu VIP, susunan mata acara, hingga penutupan).</li>
+                <li><strong>Moderator:</strong> Pemandu substansi diskusi/panel (memperkenalkan profil narasumber, menjaga durasi paparan, memandu sesi tanya jawab, dan merangkum intisari).</li>
+              </ul>
+            </div>
+            <div class="info-box">
+              <h4>Etika Keprotokolan &amp; Penanganan Kendala</h4>
+              <ul class="clean-list">
+                <li><strong>Aturan Sapaan (Salutation):</strong> Sebutkan jabatan tertinggi lebih dahulu (Dekan → Wakil Dekan → Kaprodi → Narasumber → Peserta) dengan pelafalan gelar akurat.</li>
+                <li><strong>Jika Pemateri Terlambat:</strong> Lakukan bridging interaktif (kuis singkat/ice-breaking) tanpa menunjukkan kepanikan kepada audiens.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="script-card">
+            <div class="script-card-head">
+              <strong style="font-size:0.9rem; color:var(--navy);">Naskah Praktik 1A: MC Pembukaan Seminar Nasional Kampus</strong>
+              <button class="btn btn-primary btn-sm" onclick="sendScriptToTeleprompter('mc')">Latih Naskah Ini di Teleprompter →</button>
+            </div>
+            <div class="script-body" id="script-preview-mc"></div>
+          </div>
+
+          <div class="script-card">
+            <div class="script-card-head">
+              <strong style="font-size:0.9rem; color:var(--navy);">Naskah Praktik 1B: Moderator Diskusi Panel &amp; Manajemen Q&amp;A</strong>
+              <button class="btn btn-primary btn-sm" onclick="sendScriptToTeleprompter('moderator')">Latih Naskah Ini di Teleprompter →</button>
+            </div>
+            <div class="script-body" id="script-preview-moderator"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PRIORITAS 2: TEKNIK PRESENTASI & SLIDE PPT -->
+      <div id="praktik-presentasi" class="sub-panel">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <span class="pill-tag pill-amber">Prioritas 2 Mahasiswa • Tugas Kuliah, Proposal &amp; Sidang</span>
+              <h2 class="card-title" style="margin-top:6px;">Teknik Presentasi Lengkap &amp; Manajemen Slide PowerPoint</h2>
+              <p class="card-subtitle">Memadukan struktur argumen tajam, desain slide visual yang bersih, dan teknik berinteraksi dengan layar tanpa membelakangi audiens.</p>
+            </div>
+            <button class="btn btn-emerald btn-sm" onclick="completeStepAndNext(5)">Selesai Presentasi &amp; Lanjut Pidato/Dakwah →</button>
+          </div>
+
+          <div class="grid-3" style="margin-bottom:16px;">
+            <div class="info-box">
+              <h4>1. Alur Presentasi 5 Babak</h4>
+              <ul class="clean-list">
+                <li><strong>Hook (15%):</strong> Fakta mengejutkan/pertanyaan retoris di 30 detik pertama.</li>
+                <li><strong>Agenda (5%):</strong> Peta jalan 3 poin utama (<em>Rule of Three</em>).</li>
+                <li><strong>Isi &amp; Data (65%):</strong> Tiap poin dikuatkan bukti &amp; studi kasus.</li>
+                <li><strong>Penutup &amp; CTA (15%):</strong> Kesimpulan tegas + ajakan aksi konkret.</li>
+              </ul>
+            </div>
+
+            <div class="info-box">
+              <h4>2. Standar Slide PowerPoint (PPT)</h4>
+              <ul class="clean-list">
+                <li><strong>Anti-Wall of Text:</strong> Maksimal 6 baris per slide, 6 kata per baris (Aturan 6x6).</li>
+                <li><strong>Ukuran Huruf:</strong> Minimal 24pt untuk isi dan 36pt untuk judul agar terbaca dari baris belakang.</li>
+                <li><strong>Visual First:</strong> Ubah paragraf menjadi grafik, ikon, atau diagram perbandingan.</li>
+              </ul>
+            </div>
+
+            <div class="info-box">
+              <h4>3. Teknik Touch-Turn-Talk &amp; Q&amp;A</h4>
+              <ul class="clean-list">
+                <li><strong>Touch-Turn-Talk:</strong> Tunjuk grafik sebentar (<em>Touch</em>), balik badan ke audiens (<em>Turn</em>), baru jelaskan maknanya (<em>Talk</em>). Jangan pernah bicara menghadap layar!</li>
+                <li><strong>Q&amp;A Metode PREP:</strong> <em>Point</em> (jawaban inti) → <em>Reason</em> (alasan) → <em>Example</em> (bukti) → <em>Point</em> (penegasan).</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="script-card">
+            <div class="script-card-head">
+              <strong style="font-size:0.9rem; color:var(--navy);">Naskah Praktik 2: Presentasi Akademik Lengkap dengan Penanda Slide PPT</strong>
+              <button class="btn btn-primary btn-sm" onclick="sendScriptToTeleprompter('presentasi')">Latih Naskah Ini di Teleprompter →</button>
+            </div>
+            <div class="script-body" id="script-preview-presentasi"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PRIORITAS 3: PIDATO (TEKSTUAL, KONTEKSTUAL, IMPROMPTU) -->
+      <div id="praktik-pidato" class="sub-panel">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <span class="pill-tag">Prioritas 3 Mahasiswa • Mimbar Formal &amp; Spontan</span>
+              <h2 class="card-title" style="margin-top:6px;">Pidato: Tekstual, Kontekstual &amp; Impromptu</h2>
+              <p class="card-subtitle">Menguasai tiga metode penyampaian pidato sesuai tingkat formalitas acara dan kesiapan waktu.</p>
+            </div>
+            <button class="btn btn-outline btn-sm" onclick="switchSubTab('tab-praktik', 'praktik-dakwah', 6)">Lanjut ke Prioritas 4: Dakwah →</button>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width:18%;">Jenis Pidato</th>
+                  <th style="width:28%;">Karakteristik &amp; Konteks</th>
+                  <th style="width:27%;">Teknik Kunci Eksekusi</th>
+                  <th style="width:27%;">Kesalahan Umum</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>1. Pidato Tekstual</strong><br><span style="font-size:0.75rem; color:var(--text-muted);">(Manuskrip)</span></td>
+                  <td>Membaca naskah utuh kata demi kata. Wajib untuk sambutan kenegaraan, upacara resmi, atau pernyataan kebijakan sensitif.</td>
+                  <td><strong>Eye-Scanning:</strong> Mata menangkap 1 frasa cepat, lalu angkat kepala menatap audiens saat mengucapkannya. Tandai jeda (/) di naskah.</td>
+                  <td>Kepala tertunduk terus seperti membaca koran, intonasi datar, dan kehilangan koneksi mata dengan audiens.</td>
+                </tr>
+                <tr>
+                  <td><strong>2. Pidato Kontekstual</strong><br><span style="font-size:0.75rem; color:var(--text-muted);">(Ekstemporan)</span></td>
+                  <td>Membawa kerangka poin (<em>cue cards</em>) dan merangkai kalimat secara alami sambil menyesuaikan situasi aktual audiens &amp; lokasi.</td>
+                  <td>Sebutkan konteks nyata di ruangan (cuaca, momentum kampus, karakteristik hadirin) di bagian pembuka untuk membangun kedekatan.</td>
+                  <td>Menulis kalimat terlalu panjang di kartu poin sehingga berubah menjadi pidato tekstual yang kaku.</td>
+                </tr>
+                <tr>
+                  <td><strong>3. Pidato Impromptu</strong><br><span style="font-size:0.75rem; color:var(--text-muted);">(Spontan)</span></td>
+                  <td>Pidato mendadak tanpa persiapan teks (diminta memberi sambutan dadakan, lomba pidato spontan, atau sesi wawancara).</td>
+                  <td>Gunakan kerangka cepat <strong>PREP</strong> (<em>Point–Reason–Example–Point</em>) atau <strong>Past–Present–Future</strong> dalam 15 detik pertama.</td>
+                  <td>Panik, berbicara berputar-putar tanpa kesimpulan, dan dipenuhi <em>filler words</em> ("eee", "apa namanya").</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="script-card">
+            <div class="script-card-head">
+              <strong style="font-size:0.9rem; color:var(--navy);">Naskah Praktik 3A: Pidato Tekstual &amp; Kontekstual (Kepemudaan &amp; Integritas Digital)</strong>
+              <button class="btn btn-primary btn-sm" onclick="sendScriptToTeleprompter('pidatoTekstual')">Latih Naskah Ini di Teleprompter →</button>
+            </div>
+            <div class="script-body" id="script-preview-pidatoTekstual"></div>
+          </div>
+
+          <div class="script-card">
+            <div class="script-card-head">
+              <strong style="font-size:0.9rem; color:var(--navy);">Kerangka Praktik 3B: Cue Card Pidato Impromptu (Kerangka Past – Present – Future)</strong>
+              <button class="btn btn-primary btn-sm" onclick="sendScriptToTeleprompter('pidatoImpromptu')">Latih Naskah Ini di Teleprompter →</button>
+            </div>
+            <div class="script-body" id="script-preview-pidatoImpromptu"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PRIORITAS 4: DAKWAH & CERAMAH -->
+      <div id="praktik-dakwah" class="sub-panel">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <span class="pill-tag">Prioritas 4 Mahasiswa • Retorika Spiritual &amp; Moral</span>
+              <h2 class="card-title" style="margin-top:6px;">Dakwah &amp; Ceramah Komunikatif</h2>
+              <p class="card-subtitle">Menyampaikan pesan kebaikan, nilai moral, dan hikmah secara menyentuh, sejuk, dan relevan dengan realitas mahasiswa.</p>
+            </div>
+            <button class="btn btn-emerald btn-sm" onclick="completeStepAndNext(6)">Selesai Praktik &amp; Masuk Studio Latihan →</button>
+          </div>
+
+          <div class="grid-2" style="margin-bottom:16px;">
+            <div class="info-box">
+              <h4>Struktur Retorika Dakwah 4 Bagian</h4>
+              <ul class="clean-list">
+                <li><strong>1. Muqaddimah Fasih:</strong> Salam hangat, pujian syukur, selawat, dan sapaan penghormatan kepada jamaah.</li>
+                <li><strong>2. Kaitan Realitas (Fenomena):</strong> Angkat kegelisahan nyata mahasiswa (stres akademik, manajemen waktu, bakti orang tua).</li>
+                <li><strong>3. Landasan Nilai &amp; Analogi Kisah:</strong> Kutip pesan moral/dalil secara akurat lalu terjemahkan lewat kisah yang membumi.</li>
+                <li><strong>4. Ajakan Amal Praktis &amp; Doa:</strong> Tutup dengan 1 langkah konkret yang bisa dilakukan hari ini serta doa ringkas.</li>
+              </ul>
+            </div>
+            <div class="info-box">
+              <h4>Kunci Penyampaian Dakwah yang Menyentuh</h4>
+              <ul class="clean-list">
+                <li><strong>Pendekatan Hikmah &amp; Empati:</strong> Hindari nada menggurui atau menghakimi; posisikan diri sebagai sesama pembelajar.</li>
+                <li><strong>Dinamika Vokal Kontemplatif:</strong> Gunakan nada lembut dan tempo melambat saat memasuki sesi renungan (<em>muhasabah</em>).</li>
+                <li><strong>Jeda Hening Bermakna:</strong> Beri jeda 2 detik setelah mengajukan pertanyaan reflektif agar jamaah meresapi maknanya.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="script-card">
+            <div class="script-card-head">
+              <strong style="font-size:0.9rem; color:var(--navy);">Naskah Praktik 4: Kultum / Ceramah Mahasiswa ("Menjaga Ketenangan Hati di Tengah Tekanan Akademik")</strong>
+              <button class="btn btn-primary btn-sm" onclick="sendScriptToTeleprompter('dakwah')">Latih Naskah Ini di Teleprompter →</button>
+            </div>
+            <div class="script-body" id="script-preview-dakwah"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 3: STUDIO LATIHAN MANDIRI (PRACTICE SANDBOX)          -->
+    <!-- ========================================================= -->
+    <section id="tab-studio" class="tab-panel">
+      <!-- Tool 1: Smart Teleprompter -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <span class="pill-tag">Alat Latihan 1 • Kontrol Tempo &amp; Penanda Panggung</span>
+            <h2 class="card-title" style="margin-top:6px;">Teleprompter Cerdas &amp; Penyorot Kode Vokal</h2>
+            <p class="card-subtitle">Pilih naskah latihan dari 4 genre praktik atau tempel naskahmu sendiri. Kode panggung otomatis disorot warna.</p>
+          </div>
+          <button class="btn btn-emerald btn-sm" onclick="completeStepAndNext(7)">Selesai Latihan &amp; Masuk Ujian Akhir →</button>
+        </div>
+
+        <div class="grid-2" style="margin-bottom:12px;">
+          <div>
+            <label style="display:block; font-size:0.8rem; font-weight:700; margin-bottom:5px;">Pilih Preset Naskah Latihan:</label>
+            <select id="telePresetSelect" onchange="loadTeleprompterPreset()">
+              <option value="mc">Prioritas 1A: MC Seminar Nasional Kampus</option>
+              <option value="moderator">Prioritas 1B: Moderator Diskusi Panel &amp; Q&amp;A</option>
+              <option value="presentasi">Prioritas 2: Presentasi Lengkap + Penanda Slide PPT</option>
+              <option value="pidatoTekstual">Prioritas 3A: Pidato Tekstual &amp; Kontekstual</option>
+              <option value="pidatoImpromptu">Prioritas 3B: Cue Card Pidato Impromptu</option>
+              <option value="dakwah">Prioritas 4: Dakwah / Kultum Mahasiswa</option>
+              <option value="custom">Tulis / Tempel Naskah Sendiri...</option>
+            </select>
+          </div>
+          <div>
+            <label style="display:block; font-size:0.8rem; font-weight:700; margin-bottom:5px;">Edit Naskah atau Tambah Kode ([JEDA 2 DETIK], [KLIK SLIDE], [NADA TEGAS]):</label>
+            <textarea id="teleEditorInput" rows="2" oninput="renderTeleprompterDisplay()" placeholder="Ketik atau ubah naskah latihanmu di sini..."></textarea>
+          </div>
+        </div>
+
+        <div class="control-bar">
+          <button id="btnTelePlay" class="btn btn-emerald btn-sm" onclick="toggleTeleprompter()">▶ Mulai Gulir</button>
+          <button class="btn btn-outline btn-sm" onclick="resetTeleprompter()">↺ Reset Posisi</button>
+
+          <div class="control-group">
+            <label for="teleWpmSlider">Kecepatan:</label>
+            <input type="range" id="teleWpmSlider" min="90" max="180" value="130" oninput="updateTeleSpeedLabel()" style="width:110px;" />
+            <span id="teleWpmLabel">130 WPM</span>
+          </div>
+
+          <div class="control-group">
+            <label for="teleFontSlider">Ukuran Huruf:</label>
+            <input type="range" id="teleFontSlider" min="16" max="30" value="20" oninput="updateTeleFontSize()" style="width:95px;" />
+            <span id="teleFontLabel">20px</span>
+          </div>
+        </div>
+
+        <div id="teleprompterScreen" class="teleprompter-screen" style="font-size:20px;">
+          <div class="teleprompter-guide">Panduan Mata: Pertahankan pandangan sejajar bagian atas layar dan patuhi jeda serta intonasi pada penanda berwarna.</div>
+          <div id="teleprompterContent"></div>
+        </div>
+      </div>
+
+      <!-- Tool 2 & Tool 3 Side by Side -->
+      <div class="grid-2">
+        <!-- Tool 2: Case Study Generator & 2-Phase Timer -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <span class="pill-tag pill-amber">Alat Latihan 2 • Spontanitas &amp; Manajemen Waktu</span>
+              <h3 class="card-title" style="margin-top:6px;">Generator Studi Kasus &amp; Timer 2 Fase</h3>
+            </div>
+          </div>
+
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px;">
+            <select id="caseCategorySelect" style="flex:1; min-width:170px;">
+              <option value="all">Semua Kategori Latihan</option>
+              <option value="mc">MC &amp; Moderator</option>
+              <option value="presentasi">Presentasi PPT &amp; Q&amp;A</option>
+              <option value="pidato">Pidato Impromptu</option>
+              <option value="dakwah">Dakwah &amp; Nilai Moral</option>
+            </select>
+            <button class="btn btn-primary btn-sm" onclick="generateCaseStudy()">🎲 Acak Studi Kasus</button>
+          </div>
+
+          <div class="info-box" style="background:#FFFBEB; border-color:#FDE68A;">
+            <h4 id="caseTitle" style="color:#92400E;">Studi Kasus Siap Diacak</h4>
+            <p id="casePrompt" style="color:#78350F;">Klik tombol <strong>"Acak Studi Kasus"</strong> untuk mendapatkan tantangan panggung mendadak lengkap dengan target durasi persiapan dan tampil.</p>
+          </div>
+
+          <div class="grid-2" style="margin-top:12px;">
+            <div>
+              <label style="font-size:0.78rem; font-weight:700;">Durasi Persiapan (Detik):</label>
+              <select id="prepSecondsSelect">
+                <option value="20">20 Detik (Kilat)</option>
+                <option value="30" selected>30 Detik (Standar)</option>
+                <option value="60">60 Detik (Mendalam)</option>
+              </select>
+            </div>
+            <div>
+              <label style="font-size:0.78rem; font-weight:700;">Durasi Tampil Bicara (Detik):</label>
+              <select id="speakSecondsSelect">
+                <option value="60">60 Detik (1 Menit)</option>
+                <option value="90" selected>90 Detik (1,5 Menit)</option>
+                <option value="120">120 Detik (2 Menit)</option>
+                <option value="180">180 Detik (3 Menit)</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="twoPhaseDisplay" class="timer-display">
+            <div id="twoPhaseBadge" style="font-size:0.78rem; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:#CBD5E1;">Siap Mulai Simulasi</div>
+            <div id="twoPhaseDigits" class="timer-digits">00:30</div>
+            <div id="twoPhaseHint" style="font-size:0.78rem; color:#E2E8F0; margin-bottom:10px;">Fase 1: Susun kerangka PREP → Bunyi bip otomatis → Fase 2: Mulai bicara</div>
+            <div style="display:flex; justify-content:center; gap:8px; flex-wrap:wrap;">
+              <button id="btnStartTwoPhase" class="btn btn-emerald btn-sm" onclick="startTwoPhaseTimer()">▶ Mulai Simulasi 2 Fase</button>
+              <button class="btn btn-outline btn-sm" onclick="resetTwoPhaseTimer()">↺ Reset</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tool 3: Browser Audio Recorder & 8-Item Self-Check -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <span class="pill-tag pill-emerald">Alat Latihan 3 • Evaluasi Mandiri</span>
+              <h3 class="card-title" style="margin-top:6px;">Perekam Suara &amp; Checklist Kesiapan</h3>
+            </div>
+          </div>
+
+          <div class="info-box" style="margin-bottom:14px;">
+            <h4>Rekam Suara Latihan Langsung</h4>
+            <p style="margin-bottom:10px;">Rekam latihanmu lalu putar ulang untuk mengevaluasi tempo, jeda, dan kejernihan artikulasi.</p>
+            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+              <button id="btnRecStart" class="btn btn-primary btn-sm" onclick="startAudioRecording()">● Mulai Rekam</button>
+              <button id="btnRecStop" class="btn btn-amber btn-sm" onclick="stopAudioRecording()" disabled>■ Hentikan</button>
+              <span id="recStatusText" style="font-size:0.78rem; font-weight:700; color:var(--text-muted);">Status: Siap</span>
+            </div>
+            <div id="audioPlaybackWrap" style="margin-top:10px; display:none;">
+              <audio id="audioPlayback" controls style="width:100%; height:36px;"></audio>
+            </div>
+          </div>
+
+          <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:8px;">
+            <strong style="font-size:0.86rem; color:var(--navy);">Checklist Self-Check (8 Indikator):</strong>
+            <span id="selfCheckScoreBadge" class="pill-tag pill-emerald">Kesiapan: 0% (0/8)</span>
+          </div>
+
+          <div id="selfCheckList" style="display:flex; flex-direction:column; gap:7px;">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 4: UJIAN PRAKTIK & RUBRIK PENILAIAN                   -->
+    <!-- ========================================================= -->
+    <section id="tab-ujian" class="tab-panel">
+      <div class="role-switch" role="tablist">
+        <button id="btnRoleStudent" class="role-btn active" onclick="switchExamRole('student')">Mode Mahasiswa (Simulasi Ujian)</button>
+        <button id="btnRoleLecturer" class="role-btn" onclick="switchExamRole('lecturer')">Mode Dosen (Rubrik Penilaian)</button>
+      </div>
+
+      <!-- MODE MAHASISWA -->
+      <div id="examStudentPanel">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <span class="pill-tag pill-amber">Simulasi Ujian Resmi Mahasiswa</span>
+              <h2 class="card-title" style="margin-top:6px;">Undian Paket Soal Ujian &amp; Pengumpulan Bukti Praktik</h2>
+              <p class="card-subtitle">Lengkapi identitas, undi paket soal ujian resmi, jalankan timer tampil, dan buat laporan ujian siap kirim ke dosen.</p>
+            </div>
+          </div>
+
+          <div class="grid-4" style="margin-bottom:14px;">
+            <div>
+              <label style="display:block; font-size:0.78rem; font-weight:700; margin-bottom:4px;">Nama Lengkap Mahasiswa *</label>
+              <input type="text" id="stuName" placeholder="Contoh: Raka Pratama Putra" />
+            </div>
+            <div>
+              <label style="display:block; font-size:0.78rem; font-weight:700; margin-bottom:4px;">NIM *</label>
+              <input type="text" id="stuNim" placeholder="Contoh: 2310631170042" />
+            </div>
+            <div>
+              <label style="display:block; font-size:0.78rem; font-weight:700; margin-bottom:4px;">Kelas / Program Studi *</label>
+              <input type="text" id="stuClass" placeholder="Contoh: Ilmu Komunikasi 4B" />
+            </div>
+            <div>
+              <label style="display:block; font-size:0.78rem; font-weight:700; margin-bottom:4px;">Jalur Genre Ujian *</label>
+              <select id="stuGenre">
+                <option value="MC & Moderator (Prioritas 1)">1. MC &amp; Moderator</option>
+                <option value="Presentasi Akademik + Slide PPT (Prioritas 2)">2. Presentasi Lengkap + Slide PPT</option>
+                <option value="Pidato Tekstual / Kontekstual / Impromptu (Prioritas 3)">3. Pidato (Tekstual/Kontekstual/Impromptu)</option>
+                <option value="Dakwah & Ceramah Komunikatif (Prioritas 4)">4. Dakwah &amp; Ceramah</option>
+              </select>
+            </div>
+          </div>
+
+          <div style="display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin-bottom:16px;">
+            <button class="btn btn-primary" onclick="drawOfficialExam()">🎲 Undi Paket Soal Ujian Resmi</button>
+            <button id="btnExamTimerToggle" class="btn btn-amber" onclick="toggleOfficialExamTimer()" disabled>▶ Mulai Timer Ujian Resmi</button>
+            <span id="officialExamTimerLabel" style="font-family:ui-monospace,monospace; font-size:1.05rem; font-weight:800; background:#0F172A; color:#FDE68A; padding:7px 14px; border-radius:9px;">00:00</span>
+          </div>
+
+          <div id="drawnExamBox" class="info-box" style="background:#EFF6FF; border-color:#93C5FD; margin-bottom:16px; display:none;">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:6px;">
+              <strong id="examCodeBadge" style="color:var(--indigo); font-size:0.9rem;">KODE SOAL: -</strong>
+              <span id="examDurationTarget" class="pill-tag">Target Durasi: 3–5 Menit</span>
+            </div>
+            <p id="examPromptText" style="color:var(--navy); font-size:0.9rem;"></p>
+          </div>
+
+          <div class="grid-2" style="margin-bottom:14px;">
+            <div>
+              <label style="display:block; font-size:0.78rem; font-weight:700; margin-bottom:4px;">Tautan Video Rekaman Ujian (Google Drive / YouTube Unlisted) *</label>
+              <input type="text" id="stuVideoLink" placeholder="https://drive.google.com/file/d/..." />
+            </div>
+            <div>
+              <label style="display:block; font-size:0.78rem; font-weight:700; margin-bottom:4px;">Tautan Slide PowerPoint / Canva / Naskah Cue Card</label>
+              <input type="text" id="stuSlideLink" placeholder="https://www.canva.com/design/... atau Google Slides" />
+            </div>
+          </div>
+
+          <div style="margin-bottom:14px;">
+            <label style="display:block; font-size:0.78rem; font-weight:700; margin-bottom:4px;">Catatan Refleksi Diri (Penerapan Vokal, Bridging, Space &amp; Kendala)</label>
+            <textarea id="stuReflection" rows="2" placeholder="Tuliskan refleksi singkat setelah melakukan rekaman ujian praktik..."></textarea>
+          </div>
+
+          <div style="display:flex; flex-wrap:wrap; gap:10px;">
+            <button class="btn btn-emerald" onclick="generateStudentExamReport()">📋 Buat &amp; Salin Laporan Ujian Siap Kirim</button>
+            <button class="btn btn-outline" onclick="sendStudentDataToLecturerRubric()">Kirim Data ke Tab Penilaian Dosen →</button>
+          </div>
+
+          <div id="studentReportOutputWrap" style="margin-top:14px; display:none;">
+            <label style="display:block; font-size:0.78rem; font-weight:700; margin-bottom:4px;">Pratinjau Laporan Ujian (Sudah Tersalin ke Clipboard):</label>
+            <textarea id="studentReportOutput" rows="7" readonly style="background:#F8FAFC; font-family:ui-monospace,monospace; font-size:0.8rem;"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <!-- MODE DOSEN (RUBRIK PENILAIAN) -->
+      <div id="examLecturerPanel" style="display:none;">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <span class="pill-tag">Portal Penilaian Dosen Pengampu</span>
+              <h2 class="card-title" style="margin-top:6px;">Rubrik Penilaian Ujian Public Speaking (6 Aspek • Skala 1–4)</h2>
+              <p class="card-subtitle">Klik skor pada setiap kriteria untuk menghitung nilai akhir otomatis serta menyusun umpan balik konstruktif.</p>
+            </div>
+          </div>
+
+          <div class="grid-4" style="margin-bottom:16px;">
+            <div>
+              <label style="display:block; font-size:0.78rem; font-weight:700; margin-bottom:4px;">Nama Mahasiswa Dinilai</label>
+              <input type="text" id="lecStuName" placeholder="Nama Mahasiswa" />
+            </div>
+            <div>
+              <label style="display:block; font-size:0.78rem; font-weight:700; margin-bottom:4px;">NIM / Kelas</label>
+              <input type="text" id="lecStuNim" placeholder="NIM / Kelas" />
+            </div>
+            <div>
+              <label style="display:block; font-size:0.78rem; font-weight:700; margin-bottom:4px;">Genre Ujian Praktik</label>
+              <input type="text" id="lecStuGenre" value="MC & Moderator (Prioritas 1)" />
+            </div>
+            <div>
+              <label style="display:block; font-size:0.78rem; font-weight:700; margin-bottom:4px;">Nama Dosen Penilai</label>
+              <input type="text" id="lecAssessorName" placeholder="Dosen Pengampu Mata Kuliah" />
+            </div>
+          </div>
+
+          <div id="rubricCriteriaContainer">
+            <!-- Populated by JS -->
+          </div>
+
+          <div class="grade-summary-box">
+            <div class="grade-metrics">
+              <div class="metric-item">
+                <small>Total Skor Rubrik</small>
+                <strong id="rubricTotalRaw">18 / 24</strong>
+              </div>
+              <div class="metric-item">
+                <small>Nilai Akhir (Skala 100)</small>
+                <strong id="rubricFinal100">75</strong>
+              </div>
+              <div class="metric-item">
+                <small>Predikat Huruf</small>
+                <strong id="rubricLetterGrade">B+</strong>
+              </div>
+            </div>
+            <button class="btn btn-download" onclick="copyLecturerEvaluation()">📋 Salin Hasil &amp; Umpan Balik Dosen</button>
+          </div>
+
+          <div>
+            <label style="display:block; font-size:0.8rem; font-weight:700; margin-bottom:5px;">Draf Umpan Balik Otomatis (Dapat Diedit Dosen):</label>
+            <textarea id="lecturerFeedbackText" rows="5"></textarea>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating Interactive Step-by-Step Coach -->
+  <aside id="assistantDock" class="assistant-dock" aria-label="Asisten Pemandu Belajar SpeakLab">
+    <div class="assistant-head" onclick="toggleAssistantCollapse()">
+      <div class="assistant-head-title">
+        <span class="assistant-dot"></span>
+        <span>Asisten SpeakLab • Pemandu Belajar</span>
+      </div>
+      <span id="assistantToggleLabel" style="font-size:0.75rem; font-weight:700; opacity:0.9;">Perkecil ▼</span>
+    </div>
+    <div class="assistant-body">
+      <div id="assistantStepBadge" class="assistant-step-badge">Langkah 1 dari 7</div>
+      <p id="assistantMsg" class="assistant-msg"></p>
+      <div class="assistant-actions">
+        <button id="assistantPrimaryBtn" class="btn btn-emerald btn-sm" style="flex:1;" onclick="assistantAdvance()">Tandai Selesai &amp; Lanjut →</button>
+        <button class="btn btn-outline btn-sm" onclick="assistantJumpCurrent()">Buka Halaman</button>
+      </div>
+    </div>
+  </aside>
+
+  <script>
+    // =========================================================================
+    // 1. DATA KURIKULUM, NASKAH PRAKTIK, STUDI KASUS & RUBRIK
+    // =========================================================================
+    const JOURNEY_STEPS = [
+      {
+        id: 1,
+        shortTitle: "Fondasi 1: Konsep",
+        tab: "tab-fondasi",
+        sub: "fondasi-1",
+        coach: "Mulai dari Bahasan 1: pahami definisi public speaking, 4 fungsi utama (informatif, persuasif, rekreatif, inspiratif), serta macam-macam konteksnya di kampus."
+      },
+      {
+        id: 2,
+        shortTitle: "Fondasi 2: Bridging & Space",
+        tab: "tab-fondasi",
+        sub: "fondasi-2",
+        coach: "Bagus! Di Bahasan 2 ini, pelajari kontak mata Z-pattern, rumus kalimat Bridging (jembatan transisi), dan zonasi Physical serta Silent Space."
+      },
+      {
+        id: 3,
+        shortTitle: "Fondasi 3: Olah Vokal",
+        tab: "tab-fondasi",
+        sub: "fondasi-3",
+        coach: "Kuasai instrumen suaramu di Bahasan 3: atur tempo 120–150 WPM, jeda pengganti 'eee/anu', nada tegas, dan panjang-pendek suara. Coba Simulator Vokal di bawah!"
+      },
+      {
+        id: 4,
+        shortTitle: "Praktik 1: MC & Moderator",
+        tab: "tab-praktik",
+        sub: "praktik-mc",
+        coach: "Masuk Sesi Praktik Prioritas 1! Pelajari protokol sapaan berurutan, perbedaan MC vs Moderator, lalu klik 'Latih Naskah Ini di Teleprompter'."
+      },
+      {
+        id: 5,
+        shortTitle: "Praktik 2: Presentasi & PPT",
+        tab: "tab-praktik",
+        sub: "praktik-presentasi",
+        coach: "Prioritas 2 mahasiswa: terapkan alur 5 babak presentasi, aturan slide 6x6 anti-wall of text, dan teknik Touch-Turn-Talk agar tidak membelakangi kelas."
+      },
+      {
+        id: 6,
+        shortTitle: "Praktik 3 & 4: Pidato & Dakwah",
+        tab: "tab-praktik",
+        sub: "praktik-pidato",
+        coach: "Bandingkan metode Pidato Tekstual, Kontekstual, dan Impromptu (Prioritas 3), lalu pelajari struktur retorika Dakwah yang membumi (Prioritas 4)."
+      },
+      {
+        id: 7,
+        shortTitle: "Studio & Ujian Akhir",
+        tab: "tab-studio",
+        sub: null,
+        coach: "Tahap akhir! Latih kelancaran di Teleprompter, uji spontanitas dengan Timer 2 Fase & Rekaman Suara, lalu masuk ke Tab 4 untuk Ujian Praktik."
+      }
+    ];
+
+    const SCRIPTS_LIBRARY = {
+      mc: `[GESTUR TERBUKA: Berdiri tegak di zona tengah panggung, senyum hangat]
+[NADA TEGAS] Assalamu'alaikum warahmatullahi wabarakatuh. Selamat pagi, salam sejahtera bagi kita semua, Om Swastiastu, Namo Buddhaya, Salam Kebajikan.
+[JEDA 2 DETIK]
+
+Yang terhormat Dekan Fakultas Ilmu Sosial dan Ilmu Politik, Bapak Dr. Hendra Wijaya, M.Si.
+Yang kami hormati Wakil Dekan Bidang Kemahasiswaan, Ketua Program Studi Ilmu Komunikasi, para dosen, serta seluruh rekan mahasiswa peserta Seminar Nasional Komunikasi Digital hari ini.
+[JEDA 2 DETIK]
+
+[TEMPO LAMBAT] Puji syukur ke hadirat Tuhan Yang Maha Esa, karena atas rahmat-Nya kita dapat berkumpul di auditorium ini dalam keadaan sehat untuk membedah tantangan komunikasi publik generasi muda di era kecerdasan buatan.
+
+[BRIDGING] Hadirin yang berbahagia, sebelum memasuki sesi diskusi utama, marilah kita simak bersama sambutan pembukaan sekaligus peresmian acara oleh Bapak Dekan.
+[VOKAL PANJANG] Kepada Bapak Dr. Hendra Wijaya, M.Si., dengan hormat disilakan.`,
+
+      moderator: `[GESTUR TERBUKA: Pandangan menyapu panelis dan audiens]
+Terima kasih kepada rekan MC atas kesempatannya. Selamat pagi rekan-rekan mahasiswa yang luar biasa antusias!
+[JEDA 2 DETIK]
+
+[BRIDGING] Selama 60 menit ke depan, saya Anisa Rahma akan memandu diskusi panel bertajuk "Membangun Kredibilitas Akademik & Personal Branding Mahasiswa". Diskusi kita terbagi menjadi dua babak: 35 menit pemaparan materi oleh kedua narasumber, dan 25 menit sesi tanya jawab interaktif.
+
+[TEMPO LAMBAT] Narasumber pertama kita adalah praktisi komunikasi publik yang telah 10 tahun mendampingi transformasi digital lembaga pendidikan. Mari kita sambut dengan tepuk tangan meriah, Ibu Nadia Kusuma, M.I.Kom.!
+[NADA TEGAS] Kepada Ibu Nadia, waktu pemaparan 15 menit disilakan.`,
+
+      presentasi: `[KLIK SLIDE] Slide 1 — Judul & Data Pembuka
+[GESTUR TERBUKA: Melangkah ke zona pembuka, kontak mata Z-pattern]
+Selamat pagi Bapak/Ibu Dosen Penguji dan rekan-rekan mahasiswa.
+Pernahkah Anda membaca catatan kuliah berjam-jam sebelum ujian, namun 80 persen materinya menguap keesokan harinya?
+[JEDA 2 DETIK]
+
+[TEMPO LAMBAT] Riset psikologi kognitif menunjukkan bahwa membaca pasif hanya menyisakan 10% retensi ingatan, sedangkan simulasi praktik aktif meningkatkan daya serap hingga 75%.
+[BRIDGING] Berangkat dari masalah nyata tersebut, kelompok kami merancang prototipe laboratorium bicara berbasis web. Hari ini kita akan membedah tiga hal: akar masalah, desain solusi, dan hasil uji coba kelas.
+
+[KLIK SLIDE] Slide 2 — Grafik Hasil Uji Coba
+[GESTUR TERBUKA: Tunjuk grafik sebentar (Touch), balik badan ke audiens (Turn), lalu jelaskan (Talk)]
+Perhatikan batang berwarna biru pada grafik di layar. Mahasiswa yang berlatih dengan umpan balik terstruktur mengalami kenaikan skor kepercayaan diri sebesar 42% hanya dalam dua pekan.
+
+[KLIK SLIDE] Slide 3 — Kesimpulan & Ajakan Aksi
+[NADA TEGAS] Oleh karena itu, kami merekomendasikan integrasi studio latihan mandiri ini pada mata kuliah praktik. Terima kasih, kami siap menerima tanggapan dan pertanyaan.`,
+
+      pidatoTekstual: `[GESTUR TERBUKA: Pegang map naskah sejajar dada, terapkan teknik Eye-Scanning]
+Assalamu'alaikum warahmatullahi wabarakatuh. Salam sejahtera untuk kita semua.
+Saudara-saudara mahasiswa yang saya banggakan.
+[JEDA 2 DETIK]
+
+Kita hidup di era ketika informasi mengalir deras setiap detik di ujung jari kita. Namun, di tengah banjir informasi tersebut, bangsa ini justru semakin merindukan pemimpin muda yang berbicara dengan jernih, jujur, dan berbasis data.
+[JEDA 2 DETIK]
+
+[VOKAL PANJANG] Suara mahasiswa bukan sekadar gema di dalam ruang kuliah!
+[TEMPO LAMBAT] Suara kita adalah jembatan antara ilmu pengetahuan dan harapan masyarakat di luar dinding kampus.
+[NADA TEGAS]
+
+[BRIDGING] Maka, jangan pernah biarkan rasa ragu membungkam gagasan besar di kepala Anda. Asah integritas kata-kata Anda, dan jadilah pembawa perubahan di mana pun Anda berdiri.
+Wassalamu'alaikum warahmatullahi wabarakatuh.`,
+
+      pidatoImpromptu: `[KERANGKA IMPROMPTU: PAST – PRESENT – FUTURE]
+[JEDA 2 DETIK] (Tarik napas 4 detik sebelum kalimat pertama)
+
+1. PAST (Masa Lalu — Pengalaman Awal):
+[TEMPO LAMBAT] Tiga tahun lalu saat pertama kali menginjakkan kaki sebagai mahasiswa baru, berdiri di depan kelas selama dua menit saja sudah membuat telapak tangan saya dingin.
+
+2. PRESENT (Masa Kini — Kesadaran Saat Ini):
+[BRIDGING] Namun hari ini kita menyadari satu hal penting: dunia kerja dan masyarakat tidak hanya menilai seberapa tinggi indeks prestasi kita di atas kertas, tetapi seberapa mampu kita mengomunikasikan ide itu kepada orang lain.
+
+3. FUTURE (Masa Depan — Ajakan Aksi):
+[NADA TEGAS] Karena itu, mulai hari ini, jadikan setiap diskusi kelas sebagai panggung latihan kita menuju pemimpin masa depan. Terima kasih!`,
+
+      dakwah: `[NADA TEGAS] Assalamu'alaikum warahmatullahi wabarakatuh.
+[JEDA 2 DETIK]
+
+Alhamdulillahi rabbil 'alamin, wash-shalatu was-salamu 'ala asyrafil anbiya'i wal mursalin, Sayyidina Muhammadin, wa 'ala alihi wa shahbihi ajma'in. Amma ba'du.
+
+Hadirin rekan-rekan mahasiswa yang dimuliakan Allah.
+[TEMPO LAMBAT] Di tengah padatnya jadwal kuliah, tumpukan tugas akhir, dan kecemasan memikirkan masa depan setelah lulus, sering kali hati kita terasa sempit dan terburu-buru.
+[JEDA 2 DETIK]
+
+Padahal, dalam khazanah hikmah diajarkan bahwa ketenangan jiwa lahir ketika kita membedakan wilayah ikhtiar manusia dan wilayah ketetapan Tuhan.
+[VOKAL PANJANG] Tugas kita bukanlah memaksakan hasil sesuai keinginan kita hari ini, melainkan menyempurnakan ikhtiar terbaik dengan niat yang lurus dan adab yang mulia.
+
+[BRIDGING] Mari kita tutup majelis singkat ini dengan satu komitmen praktis: menjaga lisan agar selalu menebar semangat dan menenangkan sesama.
+Wassalamu'alaikum warahmatullahi wabarakatuh.`
+    };
+
+    const CASE_STUDIES = [
+      { cat: "mc", title: "MC Seminar: Pemateri Utama Terlambat 10 Menit", prompt: "Anda menjadi MC Seminar Nasional dengan 250 peserta. Panitia memberi kode bahwa pemateri utama terjebak macet 10 menit. Lakukan bridging interaktif (sapa audiens/kuis singkat) agar suasana ruangan tetap hangat tanpa memicu kepanikan." },
+      { cat: "mc", title: "Moderator Panel: Penanya Memonopoli Waktu Q&A", prompt: "Seorang penanya berbicara terlalu panjang dan melenceng dari tema seminar. Potong secara santun, rangkum inti pertanyaannya dalam 1 kalimat, lalu lakukan bridging kepada narasumber." },
+      { cat: "presentasi", title: "Presentasi PPT: Menjelaskan Grafik Penurunan Performa", prompt: "Jelaskan grafik yang menunjukkan tingkat kepuasan pengguna prototipe baru mencapai 58%. Terapkan teknik Touch–Turn–Talk (jangan membelakangi audiens) dan tawarkan 2 langkah perbaikan." },
+      { cat: "presentasi", title: "Sesi Sidang: Menjawab Pertanyaan di Luar Ruang Lingkup Riset", prompt: "Dosen penguji menanyakan aspek biaya komersial yang belum Anda teliti. Gunakan metode PREP untuk mengakui batasan riset secara elegan dan mengarahkannya kembali ke temuan utama Anda." },
+      { cat: "pidato", title: "Pidato Impromptu: Etika Penggunaan AI di Lingkungan Kampus", prompt: "Sampaikan pidato spontan 90 detik mengenai batas etis penggunaan kecerdasan buatan dalam tugas kuliah menggunakan kerangka Point – Reason – Example – Point (PREP)." },
+      { cat: "pidato", title: "Pidato Impromptu: Makna Kegagalan Pertama di Masa Kuliah", prompt: "Gunakan kerangka Past – Present – Future untuk menyampaikan pidato inspiratif 90 detik tentang bagaimana kegagalan organisasi atau nilai ujian membentuk ketangguhan mahasiswa." },
+      { cat: "dakwah", title: "Kultum Singkat: Mengelola Rasa Iri Terhadap Pencapaian Teman", prompt: "Sampaikan tausiyah ringkas yang menenangkan tentang cara mengubah rasa iri melihat pencapaian teman di media sosial menjadi doa dan motivasi perbaikan diri." }
+    ];
+
+    const SELF_CHECK_ITEMS = [
+      "Membuka penampilan dengan Hook / Salam yang kuat tanpa gumaman pembuka.",
+      "Tempo bicara terkendali (tidak terburu-buru) dan melambat pada poin kunci.",
+      "Menyisipkan jeda hening 1,5–2 detik sebagai pengganti filler words ('eee/anu').",
+      "Variasi nada bicara hidup (infleksi naik saat bertanya, turun tegas di akhir kalimat).",
+      "Menggunakan kalimat Bridging mulus saat berpindah topik, slide, atau sesi.",
+      "Menjaga kontak mata Z-pattern ke seluruh arah ruangan (tidak menunduk terus).",
+      "Memanfaatkan Physical Space & gestur tangan terbuka di area Power Box.",
+      "Menutup dengan kesimpulan tajam & Call-to-Action (bukan sekadar 'sekian terima kasih')."
+    ];
+
+    const OFFICIAL_EXAM_PACKETS = {
+      "MC & Moderator (Prioritas 1)": [
+        { code: "UJN-MC-01", dur: "4–5 Menit", prompt: "Bertindaklah sebagai MC Pembukaan Seminar Nasional Kampus. Sampaikan salam pembuka, sapaan keprotokolan VIP berurutan (Dekan, Kaprodi, Narasumber, Peserta), pengantar tema, dan bridging memanggil Moderator ke panggung." },
+        { code: "UJN-MOD-02", dur: "4–5 Menit", prompt: "Bertindaklah sebagai Moderator Diskusi Panel. Buka sesi diskusi, perkenalkan profil narasumber secara ringkas dan menarik, lakukan bridging setelah paparan, serta simulasikan pengelolaan 1 pertanyaan kritis dari audiens." }
+      ],
+      "Presentasi Akademik + Slide PPT (Prioritas 2)": [
+        { code: "UJN-PRES-01", dur: "5–6 Menit", prompt: "Presentasikan rancangan inovasi atau topik riset pilihan Anda disertai tautan Slide PPT (maksimal 5 slide visual, aturan 6x6). Wajib menampilkan Opening Hook, struktur 3 poin, teknik Touch-Turn-Talk, dan penutup Call-to-Action." },
+        { code: "UJN-PRES-02", dur: "5–6 Menit", prompt: "Presentasikan analisis studi kasus masalah mahasiswa disertai Slide PPT bersih. Fokus pada transisi antarslide yang mulus, penekanan vokal pada data, dan simulasi menjawab 1 pertanyaan kritis dengan metode PREP." }
+      ],
+      "Pidato Tekstual / Kontekstual / Impromptu (Prioritas 3)": [
+        { code: "UJN-PID-01", dur: "3–4 Menit", prompt: "Sampaikan Pidato Kontekstual bertema 'Tanggung Jawab Intelektual Mahasiswa di Era Disrupsi Digital' menggunakan cue cards. Tunjukkan variasi tempo, jeda dramatis 2 detik, dan panjang-pendek suara pada kalimat klimaks." },
+        { code: "UJN-PID-02", dur: "3–4 Menit", prompt: "Sampaikan Pidato Tekstual bertema 'Menjaga Persatuan & Etika Berpendapat di Ruang Publik' dengan teknik Eye-Scanning yang rapi (kontak mata dominan ke kamera/audiens, tidak tertunduk terus pada naskah)." }
+      ],
+      "Dakwah & Ceramah Komunikatif (Prioritas 4)": [
+        { code: "UJN-DAK-01", dur: "4–5 Menit", prompt: "Sampaikan ceramah singkat / kultum bertema 'Adab Menuntut Ilmu dan Ketangguhan Mental Mahasiswa'. Wajib memuat muqaddimah fasih, fenomena nyata mahasiswa, analogi kisah yang menyentuh, dan doa penutup." }
+      ]
+    };
+
+    const RUBRIC_CRITERIA = [
+      {
+        id: "vokal",
+        title: "1. Olah Vokal (Tempo, Jeda, Nada Bicara & Panjang-Pendek Suara)",
+        levels: [
+          "1 - Kurang: Monoton, terlalu cepat/pelan, banyak gumaman ('eee/anu').",
+          "2 - Cukup: Artikulasi jelas namun variasi nada dan jeda masih minim.",
+          "3 - Baik: Pengaturan tempo & intonasi baik, jeda efektif mengganti filler.",
+          "4 - Sangat Baik: Dinamika suara prima, jeda dramatis & penekanan kata sangat hidup."
+        ]
+      },
+      {
+        id: "bridging",
+        title: "2. Teknik Bridging & Alur Transisi",
+        levels: [
+          "1 - Kurang: Perpindahan antarbagian/slide terasa melompat tanpa penghubung.",
+          "2 - Cukup: Ada kalimat transisi dasar namun masih terdengar kaku/berulang.",
+          "3 - Baik: Jembatan transisi antarpoin dan antarsesi mengalir logis.",
+          "4 - Sangat Baik: Bridging sangat mulus, alami, dan mengikat perhatian audiens."
+        ]
+      },
+      {
+        id: "space",
+        title: "3. Penguasaan Space, Kontak Mata & Gestur",
+        levels: [
+          "1 - Kurang: Menunduk terus pada catatan/layar, postur kaku atau gelisah.",
+          "2 - Cukup: Kontak mata sesekali terarah, namun gestur dan posisi berdiri pasif.",
+          "3 - Baik: Postur terbuka, kontak mata merata, gestur selaras dengan pesan.",
+          "4 - Sangat Baik: Penguasaan ruang fisik & ruang hening sangat berwibawa."
+        ]
+      },
+      {
+        id: "struktur",
+        title: "4. Struktur Pesan & Kesesuaian Genre (MC/Presentasi/Pidato/Dakwah)",
+        levels: [
+          "1 - Kurang: Alur pesan acak, pembuka lemah, ditutup mendadak tanpa simpulan.",
+          "2 - Cukup: Memiliki pembuka-isi-penutup dasar namun kurang tajam sesuai genre.",
+          "3 - Baik: Struktur runtut sesuai kaidah genre dari hook hingga penutup.",
+          "4 - Sangat Baik: Arsitektur pesan sangat kuat, persuasif, dan berkesan."
+        ]
+      },
+      {
+        id: "media",
+        title: "5. Penguasaan Slide PPT / Media / Metode Penyampaian",
+        levels: [
+          "1 - Kurang: Slide penuh teks dan dibaca mentah / metode penyampaian keliru.",
+          "2 - Cukup: Media/naskah cukup rapi namun pembicara masih terpaku pada teks.",
+          "3 - Baik: Visual slide bersih (aturan 6x6) / teknik Touch-Turn-Talk baik.",
+          "4 - Sangat Baik: Integrasi visual slide / penguasaan metode sangat profesional."
+        ]
+      },
+      {
+        id: "waktu",
+        title: "6. Manajemen Waktu & Ketuntasan Penampilan",
+        levels: [
+          "1 - Kurang: Sangat meleset dari target durasi atau terpotong sebelum simpulan.",
+          "2 - Cukup: Kurang/lebih waktu sehingga proporsi bagian penutup terburu-buru.",
+          "3 - Baik: Durasi tampil tepat sesuai rentang ujian dengan alur seimbang.",
+          "4 - Sangat Baik: Presisi waktu sempurna dengan pengendalian ritme tenang."
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 2. STATE & PERSISTENCE
+    // =========================================================================
+    const STORAGE_KEY = "speaklab_final_state_v1";
+    let appState = {
+      completedSteps: [],
+      activeStep: 1,
+      rubricScores: { vokal: 3, bridging: 3, space: 3, struktur: 3, media: 3, waktu: 3 },
+      selfChecks: []
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          appState = { ...appState, ...parsed };
+        }
+      } catch (e) {
+        // Ignore storage restriction
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {
+        // Ignore storage restriction
+      }
+    }
+
+    // =========================================================================
+    // 3. JOURNEY TRACKER & STEP-BY-STEP ASSISTANT COACH
+    // =========================================================================
+    function renderJourneyAndAssistant() {
+      const grid = document.getElementById("stepsGrid");
+      grid.innerHTML = "";
+
+      JOURNEY_STEPS.forEach((step) => {
+        const isDone = appState.completedSteps.includes(step.id);
+        const isActive = appState.activeStep === step.id;
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `step-pill ${isDone ? "completed" : ""} ${isActive ? "active" : ""}`;
+        btn.onclick = () => goToStep(step.id);
+
+        btn.innerHTML = `
+          <div class="step-num-row">
+            <span>Tahap ${step.id}</span>
+            <span>${isDone ? "✓ Selesai" : isActive ? "● Aktif" : ""}</span>
+          </div>
+          <div class="step-label">${step.shortTitle}</div>
+        `;
+        grid.appendChild(btn);
+      });
+
+      const pct = Math.round((appState.completedSteps.length / JOURNEY_STEPS.length) * 100);
+      document.getElementById("journeyProgressBar").style.width = `${pct}%`;
+      document.getElementById("journeyProgressText").textContent = `${pct}%`;
+
+      // Update Assistant Panel
+      const currentObj = JOURNEY_STEPS.find((s) => s.id === appState.activeStep) || JOURNEY_STEPS[0];
+      const allDone = appState.completedSteps.length === JOURNEY_STEPS.length;
+
+      document.getElementById("assistantStepBadge").textContent = allDone
+        ? "Semua 7 Tahap Tuntas • Siap Ujian!"
+        : `Langkah ${currentObj.id} dari 7 • ${currentObj.shortTitle}`;
+
+      document.getElementById("assistantMsg").textContent = allDone
+        ? "Luar biasa! Seluruh modul fondasi, 4 sesi praktik prioritas, dan studio latihan telah kamu selesaikan. Silakan masuk ke Tab 4 (Ujian & Rubrik Penilaian) untuk simulasi ujian resmi."
+        : currentObj.coach;
+
+      const primaryBtn = document.getElementById("assistantPrimaryBtn");
+      if (allDone) {
+        primaryBtn.textContent = "Buka Portal Ujian Akhir →";
+      } else if (currentObj.id === 7) {
+        primaryBtn.textContent = "Tandai Selesai & Buka Ujian →";
+      } else {
+        primaryBtn.textContent = "Tandai Selesai & Lanjut →";
+      }
+    }
+
+    function goToStep(stepId) {
+      appState.activeStep = stepId;
+      saveState();
+      const target = JOURNEY_STEPS.find((s) => s.id === stepId);
+      if (target) {
+        switchMainTab(target.tab, false);
+        if (target.sub) {
+          switchSubTab(target.tab, target.sub, stepId, false);
+        }
+      }
+      renderJourneyAndAssistant();
+    }
+
+    function completeStepAndNext(stepId) {
+      if (!appState.completedSteps.includes(stepId)) {
+        appState.completedSteps.push(stepId);
+      }
+      if (stepId < 7) {
+        appState.activeStep = stepId + 1;
+        saveState();
+        goToStep(stepId + 1);
+        showToast(`Tahap ${stepId} selesai! Lanjut ke Tahap ${stepId + 1}.`);
+      } else {
+        appState.activeStep = 7;
+        saveState();
+        switchMainTab("tab-ujian", false);
+        renderJourneyAndAssistant();
+        showToast("Selamat! Kamu siap mengikuti Ujian Praktik.");
+      }
+    }
+
+    function assistantAdvance() {
+      if (appState.completedSteps.length === JOURNEY_STEPS.length) {
+        switchMainTab("tab-ujian", false);
+        return;
+      }
+      completeStepAndNext(appState.activeStep);
+    }
+
+    function assistantJumpCurrent() {
+      goToStep(appState.activeStep);
+    }
+
+    function toggleAssistantCollapse() {
+      const dock = document.getElementById("assistantDock");
+      const label = document.getElementById("assistantToggleLabel");
+      dock.classList.toggle("collapsed");
+      label.textContent = dock.classList.contains("collapsed") ? "Buka ▲" : "Perkecil ▼";
+    }
+
+    function resetAllProgress() {
+      appState.completedSteps = [];
+      appState.activeStep = 1;
+      saveState();
+      goToStep(1);
+      showToast("Progres belajar 7 langkah telah diatur ulang.");
+    }
+
+    // =========================================================================
+    // 4. TAB & SUB-TAB NAVIGATION
+    // =========================================================================
+    function switchMainTab(tabId, syncStep = true) {
+      document.querySelectorAll(".main-tab-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.tab === tabId);
+      });
+      document.querySelectorAll(".tab-panel").forEach((p) => {
+        p.classList.toggle("active", p.id === tabId);
+      });
+
+      if (syncStep) {
+        if (tabId === "tab-fondasi") appState.activeStep = 1;
+        else if (tabId === "tab-praktik") appState.activeStep = 4;
+        else if (tabId === "tab-studio") appState.activeStep = 7;
+        else if (tabId === "tab-ujian") appState.activeStep = 7;
+        saveState();
+        renderJourneyAndAssistant();
+      }
+    }
+
+    function switchSubTab(parentTabId, subId, stepId, syncStep = true) {
+      const parent = document.getElementById(parentTabId);
+      parent.querySelectorAll(".sub-tab-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.sub === subId);
+      });
+      parent.querySelectorAll(".sub-panel").forEach((p) => {
+        p.classList.toggle("active", p.id === subId);
+      });
+
+      if (syncStep && stepId) {
+        appState.activeStep = stepId;
+        saveState();
+        renderJourneyAndAssistant();
+      }
+    }
+
+    // =========================================================================
+    // 5. VOCAL & BRIDGING SIMULATOR (TAB 1 BAHASAN 3)
+    // =========================================================================
+    let simEnhancedMode = true;
+    let simPaceTimer = null;
+
+    const SIM_SENTENCES_ENHANCED = [
+      `<span class="sim-sentence" id="simS0">Rekan-rekan mahasiswa sekalian, banyak orang mengira public speaking hanyalah soal keberanian berdiri di depan kelas. <span class="cue-tag cue-jeda">[JEDA 2 DETIK]</span></span>`,
+      `<span class="sim-sentence" id="simS1"><span class="cue-tag cue-lambat">[TEMPO LAMBAT]</span> Padahal, keberanian tanpa struktur pesan hanyalah kebisingan yang melelahkan telinga.</span>`,
+      `<span class="sim-sentence" id="simS2"><span class="cue-tag cue-bridging">[BRIDGING]</span> Setelah memahami perbedaan mendasar itu, sekarang mari kita lihat kunci utamanya: <span class="cue-tag cue-panjang">[VOKAL PANJANG]</span> mengendalikan ruang dan waktu bicara! <span class="cue-tag cue-tegas">[NADA TEGAS]</span></span>`
+    ];
+
+    const SIM_SENTENCES_PLAIN = [
+      `<span class="sim-sentence" id="simS0">Rekan-rekan mahasiswa sekalian, banyak orang mengira public speaking hanyalah soal keberanian berdiri di depan kelas.</span>`,
+      `<span class="sim-sentence" id="simS1">Padahal keberanian tanpa struktur pesan hanyalah kebisingan yang melelahkan telinga.</span>`,
+      `<span class="sim-sentence" id="simS2">Setelah memahami perbedaan mendasar itu sekarang mari kita lihat kunci utamanya mengendalikan ruang dan waktu bicara.</span>`
+    ];
+
+    function renderVocalSimulator() {
+      const out = document.getElementById("vocalSimulatorOutput");
+      const arr = simEnhancedMode ? SIM_SENTENCES_ENHANCED : SIM_SENTENCES_PLAIN;
+      out.innerHTML = arr.join(" ");
+    }
+
+    function toggleVocalSimulatorMode() {
+      simEnhancedMode = !simEnhancedMode;
+      const btn = document.getElementById("btnSimToggle");
+      btn.textContent = simEnhancedMode ? "Mode: Berteknik Vokal (Aktif)" : "Mode: Teks Polos (Monoton)";
+      btn.className = simEnhancedMode ? "btn btn-primary btn-sm" : "btn btn-outline btn-sm";
+      renderVocalSimulator();
+    }
+
+    function runVocalPaceDemo() {
+      clearInterval(simPaceTimer);
+      let idx = 0;
+      const highlight = () => {
+        document.querySelectorAll(".sim-sentence").forEach((el) => el.classList.remove("reading"));
+        const target = document.getElementById(`simS${idx}`);
+        if (target) {
+          target.classList.add("reading");
+          idx++;
+        } else {
+          clearInterval(simPaceTimer);
+          showToast("Simulasi tempo & jeda selesai.");
+        }
+      };
+      highlight();
+      simPaceTimer = setInterval(highlight, simEnhancedMode ? 2300 : 1400);
+    }
+
+    // =========================================================================
+    // 6. STAGE CUES HIGHLIGHTER & TELEPROMPTER (TAB 2 & TAB 3)
+    // =========================================================================
+    function formatStageCues(rawText) {
+      const escaped = rawText
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+
+      return escaped.replace(/\[(JEDA[^\]]*|NADA[^\]]*|TEMPO[^\]]*|VOKAL[^\]]*|BRIDGING[^\]]*|KLIK SLIDE[^\]]*|GESTUR[^\]]*|KERANGKA[^\]]*)\]/gi, (match) => {
+        const upper = match.toUpperCase();
+        let cls = "cue-gestur";
+        if (upper.includes("JEDA")) cls = "cue-jeda";
+        else if (upper.includes("NADA")) cls = "cue-tegas";
+        else if (upper.includes("TEMPO")) cls = "cue-lambat";
+        else if (upper.includes("VOKAL")) cls = "cue-panjang";
+        else if (upper.includes("BRIDGING")) cls = "cue-bridging";
+        else if (upper.includes("SLIDE")) cls = "cue-slide";
+        return `<span class="cue-tag ${cls}">${match}</span>`;
+      });
+    }
+
+    function renderScriptPreviews() {
+      Object.keys(SCRIPTS_LIBRARY).forEach((key) => {
+        const el = document.getElementById(`script-preview-${key}`);
+        if (el) {
+          el.innerHTML = formatStageCues(SCRIPTS_LIBRARY[key]);
+        }
+      });
+    }
+
+    let teleInterval = null;
+    let teleRunning = false;
+
+    function loadTeleprompterPreset() {
+      const key = document.getElementById("telePresetSelect").value;
+      const editor = document.getElementById("teleEditorInput");
+      if (key === "custom") {
+        editor.value = "";
+        editor.focus();
+      } else {
+        editor.value = SCRIPTS_LIBRARY[key] || "";
+      }
+      renderTeleprompterDisplay();
+      resetTeleprompter();
+    }
+
+    function renderTeleprompterDisplay() {
+      const raw = document.getElementById("teleEditorInput").value;
+      const box = document.getElementById("teleprompterContent");
+      box.innerHTML = raw.trim()
+        ? formatStageCues(raw)
+        : '<span style="color:#94A3B8;">Tulis atau tempel naskah latihanmu pada kotak di atas...</span>';
+    }
+
+    function updateTeleSpeedLabel() {
+      const val = document.getElementById("teleWpmSlider").value;
+      document.getElementById("teleWpmLabel").textContent = `${val} WPM`;
+    }
+
+    function updateTeleFontSize() {
+      const val = document.getElementById("teleFontSlider").value;
+      document.getElementById("teleFontLabel").textContent = `${val}px`;
+      document.getElementById("teleprompterScreen").style.fontSize = `${val}px`;
+    }
+
+    function toggleTeleprompter() {
+      const btn = document.getElementById("btnTelePlay");
+      const screen = document.getElementById("teleprompterScreen");
+
+      if (teleRunning) {
+        clearInterval(teleInterval);
+        teleRunning = false;
+        btn.textContent = "▶ Lanjutkan Gulir";
+        btn.className = "btn btn-emerald btn-sm";
+      } else {
+        teleRunning = true;
+        btn.textContent = "❚❚ Jeda Gulir";
+        btn.className = "btn btn-amber btn-sm";
+        teleInterval = setInterval(() => {
+          const wpm = parseInt(document.getElementById("teleWpmSlider").value, 10);
+          const stepPx = (wpm / 130) * 1.15;
+          screen.scrollTop += stepPx;
+          if (screen.scrollTop + screen.clientHeight >= screen.scrollHeight - 2) {
+            clearInterval(teleInterval);
+            teleRunning = false;
+            btn.textContent = "▶ Mulai Gulir";
+            btn.className = "btn btn-emerald btn-sm";
+            showToast("Naskah teleprompter selesai digulir.");
+          }
+        }, 40);
+      }
+    }
+
+    function resetTeleprompter() {
+      clearInterval(teleInterval);
+      teleRunning = false;
+      document.getElementById("teleprompterScreen").scrollTop = 0;
+      const btn = document.getElementById("btnTelePlay");
+      btn.textContent = "▶ Mulai Gulir";
+      btn.className = "btn btn-emerald btn-sm";
+    }
+
+    function sendScriptToTeleprompter(scriptKey) {
+      switchMainTab("tab-studio");
+      document.getElementById("telePresetSelect").value = scriptKey;
+      loadTeleprompterPreset();
+      showToast("Naskah berhasil dimuat ke Teleprompter!");
+    }
+
+    // =========================================================================
+    // 7. CASE STUDY GENERATOR & 2-PHASE TIMER (WEB AUDIO API)
+    // =========================================================================
+    let twoPhaseTimer = null;
+    let twoPhaseRunning = false;
+    let currentPhase = "prep"; // 'prep' | 'speak'
+    let phaseRemaining = 30;
+
+    function playBeep(freq = 660, duration = 0.25) {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.value = freq;
+        gain.gain.setValueAtTime(0.18, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + duration);
+      } catch (e) {
+        // Audio blocked
+      }
+    }
+
+    function formatMMSS(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, "0");
+      const s = String(sec % 60).padStart(2, "0");
+      return `${m}:${s}`;
+    }
+
+    function generateCaseStudy() {
+      const cat = document.getElementById("caseCategorySelect").value;
+      const pool = cat === "all" ? CASE_STUDIES : CASE_STUDIES.filter((c) => c.cat === cat);
+      const chosen = pool[Math.floor(Math.random() * pool.length)];
+      document.getElementById("caseTitle").textContent = chosen.title;
+      document.getElementById("casePrompt").textContent = chosen.prompt;
+      resetTwoPhaseTimer();
+      showToast("Studi kasus baru berhasil diacak!");
+    }
+
+    function updateTwoPhaseUI() {
+      const display = document.getElementById("twoPhaseDisplay");
+      const badge = document.getElementById("twoPhaseBadge");
+      const digits = document.getElementById("twoPhaseDigits");
+      const hint = document.getElementById("twoPhaseHint");
+
+      digits.textContent = formatMMSS(phaseRemaining);
+      display.className = "timer-display";
+
+      if (!twoPhaseRunning && currentPhase === "prep") {
+        badge.textContent = "Siap Mulai Simulasi";
+        hint.textContent = "Fase 1: Susun kerangka PREP → Bunyi bip otomatis → Fase 2: Mulai bicara";
+        return;
+      }
+
+      if (currentPhase === "prep") {
+        display.classList.add("phase-prep");
+        badge.textContent = "FASE 1: WAKTU PERSIAPAN KERANGKA";
+        hint.textContent = "Catat 3 kata kunci pembuka, bridging, dan penutup...";
+      } else {
+        if (phaseRemaining <= 15) {
+          display.classList.add("phase-warn");
+          badge.textContent = "FASE 2: 15 DETIK TERAKHIR — TUTUP DENGAN TEGAS!";
+          hint.textContent = "Sampaikan kesimpulan akhir dan salam penutup sekarang!";
+        } else {
+          display.classList.add("phase-speak");
+          badge.textContent = "FASE 2: WAKTU TAMPIL BICARA";
+          hint.textContent = "Jaga tempo, sisipkan jeda 2 detik, dan pertahankan kontak mata!";
+        }
+      }
+    }
+
+    function startTwoPhaseTimer() {
+      if (twoPhaseRunning) return;
+      if (phaseRemaining <= 0) {
+        resetTwoPhaseTimer();
+      }
+      twoPhaseRunning = true;
+      document.getElementById("btnStartTwoPhase").disabled = true;
+      playBeep(520, 0.18);
+      updateTwoPhaseUI();
+
+      twoPhaseTimer = setInterval(() => {
+        phaseRemaining--;
+        if (phaseRemaining <= 0) {
+          if (currentPhase === "prep") {
+            currentPhase = "speak";
+            phaseRemaining = parseInt(document.getElementById("speakSecondsSelect").value, 10);
+            playBeep(880, 0.38);
+            showToast("Waktu persiapan habis! Mulai berbicara sekarang.");
+          } else {
+            clearInterval(twoPhaseTimer);
+            twoPhaseRunning = false;
+            phaseRemaining = 0;
+            document.getElementById("btnStartTwoPhase").disabled = false;
+            playBeep(440, 0.5);
+            document.getElementById("twoPhaseDisplay").className = "timer-display";
+            document.getElementById("twoPhaseBadge").textContent = "SIMULASI TAMPIL SELESAI";
+            document.getElementById("twoPhaseDigits").textContent = "00:00";
+            document.getElementById("twoPhaseHint").textContent = "Evaluasi performamu menggunakan Checklist Self-Check di samping!";
+            showToast("Simulasi 2 Fase selesai!");
+            return;
+          }
+        }
+        updateTwoPhaseUI();
+      }, 1000);
+    }
+
+    function resetTwoPhaseTimer() {
+      clearInterval(twoPhaseTimer);
+      twoPhaseRunning = false;
+      currentPhase = "prep";
+      phaseRemaining = parseInt(document.getElementById("prepSecondsSelect").value, 10);
+      document.getElementById("btnStartTwoPhase").disabled = false;
+      updateTwoPhaseUI();
+    }
+
+    // =========================================================================
+    // 8. BROWSER AUDIO RECORDER & 8-ITEM SELF-CHECK
+    // =========================================================================
+    let mediaRecorder = null;
+    let audioChunks = [];
+
+    async function startAudioRecording() {
+      const statusEl = document.getElementById("recStatusText");
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === "undefined") {
+        statusEl.textContent = "Status: Mikrofon tidak didukung browser ini.";
+        showToast("Browser tidak mendukung perekaman audio langsung.");
+        return;
+      }
+
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        audioChunks = [];
+        mediaRecorder = new MediaRecorder(stream);
+
+        mediaRecorder.ondataavailable = (e) => {
+          if (e.data && e.data.size > 0) audioChunks.push(e.data);
+        };
+
+        mediaRecorder.onstop = () => {
+          const blob = new Blob(audioChunks, { type: "audio/webm" });
+          const url = URL.createObjectURL(blob);
+          const audioEl = document.getElementById("audioPlayback");
+          audioEl.src = url;
+          document.getElementById("audioPlaybackWrap").style.display = "block";
+          stream.getTracks().forEach((t) => t.stop());
+        };
+
+        mediaRecorder.start();
+        document.getElementById("btnRecStart").disabled = true;
+        document.getElementById("btnRecStop").disabled = false;
+        statusEl.textContent = "Status: ● Sedang Merekam...";
+        statusEl.style.color = "var(--rose)";
+      } catch (err) {
+        statusEl.textContent = "Status: Izin mikrofon ditolak / dibatasi browser.";
+        statusEl.style.color = "var(--amber)";
+        showToast("Izin mikrofon tidak tersedia pada browser/pratinjau ini.");
+      }
+    }
+
+    function stopAudioRecording() {
+      if (mediaRecorder && mediaRecorder.state !== "inactive") {
+        mediaRecorder.stop();
+      }
+      document.getElementById("btnRecStart").disabled = false;
+      document.getElementById("btnRecStop").disabled = true;
+      const statusEl = document.getElementById("recStatusText");
+      statusEl.textContent = "Status: Rekaman siap diputar ulang ✓";
+      statusEl.style.color = "var(--emerald)";
+    }
+
+    function renderSelfCheckList() {
+      const container = document.getElementById("selfCheckList");
+      container.innerHTML = "";
+
+      SELF_CHECK_ITEMS.forEach((text, index) => {
+        const checked = appState.selfChecks.includes(index);
+        const label = document.createElement("label");
+        label.className = "check-item";
+        label.innerHTML = `
+          <input type="checkbox" ${checked ? "checked" : ""} onchange="toggleSelfCheckItem(${index})" />
+          <span>${text}</span>
+        `;
+        container.appendChild(label);
+      });
+
+      const count = appState.selfChecks.length;
+      const pct = Math.round((count / SELF_CHECK_ITEMS.length) * 100);
+      document.getElementById("selfCheckScoreBadge").textContent = `Kesiapan: ${pct}% (${count}/${SELF_CHECK_ITEMS.length})`;
+    }
+
+    function toggleSelfCheckItem(idx) {
+      if (appState.selfChecks.includes(idx)) {
+        appState.selfChecks = appState.selfChecks.filter((i) => i !== idx);
+      } else {
+        appState.selfChecks.push(idx);
+      }
+      saveState();
+      renderSelfCheckList();
+    }
+
+    // =========================================================================
+    // 9. EXAM SIMULATION (STUDENT) & 6-ASPECT RUBRIC (LECTURER)
+    // =========================================================================
+    let currentDrawnExam = null;
+    let officialExamTimer = null;
+    let officialExamSeconds = 0;
+    let officialExamRunning = false;
+
+    function switchExamRole(role) {
+      document.getElementById("btnRoleStudent").classList.toggle("active", role === "student");
+      document.getElementById("btnRoleLecturer").classList.toggle("active", role === "lecturer");
+      document.getElementById("examStudentPanel").style.display = role === "student" ? "block" : "none";
+      document.getElementById("examLecturerPanel").style.display = role === "lecturer" ? "block" : "none";
+    }
+
+    function drawOfficialExam() {
+      const genre = document.getElementById("stuGenre").value;
+      const pool = OFFICIAL_EXAM_PACKETS[genre] || OFFICIAL_EXAM_PACKETS["MC & Moderator (Prioritas 1)"];
+      const chosen = pool[Math.floor(Math.random() * pool.length)];
+      const randSuffix = Math.floor(100 + Math.random() * 900);
+
+      currentDrawnExam = {
+        code: `${chosen.code}-${randSuffix}`,
+        dur: chosen.dur,
+        prompt: chosen.prompt,
+        genre
+      };
+
+      document.getElementById("drawnExamBox").style.display = "block";
+      document.getElementById("examCodeBadge").textContent = `KODE SOAL RESMI: ${currentDrawnExam.code}`;
+      document.getElementById("examDurationTarget").textContent = `Target Durasi: ${currentDrawnExam.dur}`;
+      document.getElementById("examPromptText").textContent = currentDrawnExam.prompt;
+
+      clearInterval(officialExamTimer);
+      officialExamRunning = false;
+      officialExamSeconds = 0;
+      document.getElementById("officialExamTimerLabel").textContent = "00:00";
+      const btnT = document.getElementById("btnExamTimerToggle");
+      btnT.disabled = false;
+      btnT.textContent = "▶ Mulai Timer Ujian Resmi";
+      playBeep(700, 0.2);
+      showToast(`Paket soal ${currentDrawnExam.code} berhasil diundi!`);
+    }
+
+    function toggleOfficialExamTimer() {
+      const btn = document.getElementById("btnExamTimerToggle");
+      if (officialExamRunning) {
+        clearInterval(officialExamTimer);
+        officialExamRunning = false;
+        btn.textContent = "▶ Lanjutkan Timer";
+      } else {
+        officialExamRunning = true;
+        btn.textContent = "❚❚ Hentikan Timer";
+        officialExamTimer = setInterval(() => {
+          officialExamSeconds++;
+          document.getElementById("officialExamTimerLabel").textContent = formatMMSS(officialExamSeconds);
+        }, 1000);
+      }
+    }
+
+    function generateStudentExamReport() {
+      const name = document.getElementById("stuName").value.trim() || "(Belum diisi)";
+      const nim = document.getElementById("stuNim").value.trim() || "(Belum diisi)";
+      const cls = document.getElementById("stuClass").value.trim() || "(Belum diisi)";
+      const genre = document.getElementById("stuGenre").value;
+      const video = document.getElementById("stuVideoLink").value.trim() || "(Belum dilampirkan)";
+      const slide = document.getElementById("stuSlideLink").value.trim() || "(Tidak menggunakan slide)";
+      const refl = document.getElementById("stuReflection").value.trim() || "-";
+      const examCode = currentDrawnExam ? currentDrawnExam.code : "Belum diundi";
+      const examPrompt = currentDrawnExam ? currentDrawnExam.prompt : "-";
+      const durText = formatMMSS(officialExamSeconds);
+
+      const report = [
+        "=== LAPORAN UJIAN PRAKTIK PUBLIC SPEAKING (SPEAKLAB) ===",
+        `Nama Mahasiswa : ${name}`,
+        `NIM            : ${nim}`,
+        `Kelas / Prodi  : ${cls}`,
+        `Genre Ujian    : ${genre}`,
+        `Kode Paket Soal: ${examCode}`,
+        `Instruksi Soal : ${examPrompt}`,
+        `Durasi Tampil  : ${durText}`,
+        `Tautan Video   : ${video}`,
+        `Tautan Slide   : ${slide}`,
+        `Refleksi Diri  : ${refl}`,
+        "========================================================="
+      ].join("\n");
+
+      const outWrap = document.getElementById("studentReportOutputWrap");
+      const outArea = document.getElementById("studentReportOutput");
+      outWrap.style.display = "block";
+      outArea.value = report;
+      copyToClipboard(report);
+      showToast("Laporan ujian berhasil dibuat & disalin ke clipboard!");
+    }
+
+    function sendStudentDataToLecturerRubric() {
+      document.getElementById("lecStuName").value = document.getElementById("stuName").value.trim();
+      const nim = document.getElementById("stuNim").value.trim();
+      const cls = document.getElementById("stuClass").value.trim();
+      document.getElementById("lecStuNim").value = [nim, cls].filter(Boolean).join(" / ");
+      document.getElementById("lecStuGenre").value = document.getElementById("stuGenre").value;
+      switchExamRole("lecturer");
+      recalculateRubric();
+      showToast("Data mahasiswa dipindahkan ke Rubrik Dosen.");
+    }
+
+    function renderLecturerRubric() {
+      const container = document.getElementById("rubricCriteriaContainer");
+      container.innerHTML = "";
+
+      RUBRIC_CRITERIA.forEach((crit) => {
+        const currentScore = appState.rubricScores[crit.id] || 3;
+        const row = document.createElement("div");
+        row.className = "rubric-row";
+
+        let buttonsHTML = "";
+        crit.levels.forEach((desc, idx) => {
+          const scoreVal = idx + 1;
+          const parts = desc.split(":");
+          const labelTitle = parts[0];
+          const labelDesc = parts.slice(1).join(":").trim();
+
+          buttonsHTML += `
+            <button type="button" class="score-btn ${currentScore === scoreVal ? "selected" : ""}" onclick="setRubricScore('${crit.id}', ${scoreVal})">
+              <strong>${labelTitle}</strong>
+              <span>${labelDesc}</span>
+            </button>
+          `;
+        });
+
+        row.innerHTML = `
+          <div style="font-size:0.88rem; font-weight:800; color:var(--navy);">${crit.title}</div>
+          <div class="rubric-scores">${buttonsHTML}</div>
+        `;
+        container.appendChild(row);
+      });
+
+      recalculateRubric();
+    }
+
+    function setRubricScore(critId, val) {
+      appState.rubricScores[critId] = val;
+      saveState();
+      renderLecturerRubric();
+    }
+
+    function recalculateRubric() {
+      const scores = appState.rubricScores;
+      const total = Object.values(scores).reduce((a, b) => a + b, 0);
+      const final100 = Math.round((total / 24) * 100);
+
+      let letter = "D";
+      if (final100 >= 85) letter = "A";
+      else if (final100 >= 80) letter = "A-";
+      else if (final100 >= 75) letter = "B+";
+      else if (final100 >= 70) letter = "B";
+      else if (final100 >= 60) letter = "C";
+
+      document.getElementById("rubricTotalRaw").textContent = `${total} / 24`;
+      document.getElementById("rubricFinal100").textContent = `${final100}`;
+      document.getElementById("rubricLetterGrade").textContent = letter;
+
+      // Auto-construct constructive feedback
+      const strengths = [];
+      const improvements = [];
+      const shortNames = {
+        vokal: "olah vokal (tempo, jeda, nada & panjang-pendek suara)",
+        bridging: "teknik bridging & alur transisi",
+        space: "penguasaan space, kontak mata & gestur",
+        struktur: "struktur pesan sesuai genre",
+        media: "penguasaan slide PPT / metode penyampaian",
+        waktu: "manajemen waktu tampil"
+      };
+
+      Object.keys(scores).forEach((k) => {
+        if (scores[k] === 4) strengths.push(shortNames[k]);
+        else if (scores[k] <= 2) improvements.push(shortNames[k]);
+      });
+
+      const stuName = document.getElementById("lecStuName").value.trim() || "Mahasiswa";
+      const genre = document.getElementById("lecStuGenre").value.trim() || "Public Speaking";
+
+      let fb = `Evaluasi Penampilan ${stuName} (${genre}) — Nilai: ${final100}/100 (${letter}).\n`;
+      if (strengths.length > 0) {
+        fb += `• Kekuatan Utama: Sangat menonjol pada aspek ${strengths.join(", ")}.\n`;
+      } else {
+        fb += `• Kekuatan Utama: Penyampaian secara umum sudah stabil dan memenuhi standar dasar komunikasi publik.\n`;
+      }
+
+      if (improvements.length > 0) {
+        fb += `• Rekomendasi Pengembangan: Perlu latihan lebih intensif pada aspek ${improvements.join(", ")} agar penampilan berikutnya jauh lebih meyakinkan.`;
+      } else {
+        fb += `• Rekomendasi Pengembangan: Pertahankan konsistensi kualitas dan terus eksplorasi variasi gaya retorika pada audiens yang lebih besar.`;
+      }
+
+      document.getElementById("lecturerFeedbackText").value = fb;
+    }
+
+    function copyLecturerEvaluation() {
+      const stu = document.getElementById("lecStuName").value.trim() || "(Belum diisi)";
+      const nim = document.getElementById("lecStuNim").value.trim() || "(Belum diisi)";
+      const genre = document.getElementById("lecStuGenre").value.trim() || "-";
+      const lec = document.getElementById("lecAssessorName").value.trim() || "Dosen Pengampu";
+      const raw = document.getElementById("rubricTotalRaw").textContent;
+      const n100 = document.getElementById("rubricFinal100").textContent;
+      const grade = document.getElementById("rubricLetterGrade").textContent;
+      const fb = document.getElementById("lecturerFeedbackText").value.trim();
+
+      const summary = [
+        "=== HASIL PENILAIAN UJIAN PUBLIC SPEAKING (SPEAKLAB) ===",
+        `Mahasiswa     : ${stu} (${nim})`,
+        `Genre Ujian   : ${genre}`,
+        `Dosen Penilai : ${lec}`,
+        `Skor Rubrik   : ${raw} | Nilai Akhir: ${n100} (${grade})`,
+        "",
+        "Catatan & Umpan Balik Dosen:",
+        fb,
+        "========================================================"
+      ].join("\n");
+
+      copyToClipboard(summary);
+      showToast("Hasil penilaian & umpan balik berhasil disalin!");
+    }
+
+    // =========================================================================
+    // 10. UTILITIES: CLIPBOARD, TOAST & STANDALONE HTML EXPORT
+    // =========================================================================
+    function copyToClipboard(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+      } catch (e) {
+        // Fallback ignored
+      }
+      document.body.removeChild(ta);
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.remove("show");
+      }, 2800);
+    }
+
+    function downloadStandaloneHTML() {
+      const docHTML = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+      const blob = new Blob([docHTML], { type: "text/html;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "SpeakLab-Final.html";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
+      showToast("Mengunduh SpeakLab-Final.html...");
+    }
+
+    // =========================================================================
+    // 11. INITIALIZE APPLICATION
+    // =========================================================================
+    window.addEventListener("DOMContentLoaded", () => {
+      loadState();
+      renderVocalSimulator();
+      renderScriptPreviews();
+      loadTeleprompterPreset();
+      renderSelfCheckList();
+      renderLecturerRubric();
+      renderJourneyAndAssistant();
+      if (appState.activeStep > 1) {
+        goToStep(appState.activeStep);
+      }
+    });
+  </script>
+</body>
+</html>
